@@ -1,5 +1,6 @@
 """PCA 512-dim extension: fixed ViT-B/16 + StandardScaler + LR(C=1).
-Run from project root: .venv\Scripts\python.exe scripts\pca_512_ablation.py
+Run from project root: python scripts/pca_512_ablation.py  (Windows: .venv\Scripts\python.exe scripts\pca_512_ablation.py)
+Requires the pca_* artifacts written by notebook 06 (section 6.6).
 No test access. Writes independent pca512_* artifacts; preserves pca_* 768/256 experiment.
 """
 import json
@@ -37,7 +38,7 @@ def main():
     pd.testing.assert_frame_equal(stored_fold_table, fold_table)
 
     parent = json.loads((out / "pca_run.json").read_text(encoding="utf-8"))
-    if parent["label2id"] if "label2id" in parent else False:
+    if parent.get("label2id"):   # pca_run.json của 06 không ghi label2id; có thì là định dạng lạ
         raise ValueError("Unexpected experimental metadata format")
     assert parent["embedding"] == "vit_b16"
     assert parent["logistic_regression"]["C"] == 1.0

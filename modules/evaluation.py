@@ -31,6 +31,7 @@ from sklearn.metrics import (
     confusion_matrix,
     f1_score,
     accuracy_score,
+    make_scorer,
     precision_score,
     recall_score,
 )
@@ -39,12 +40,16 @@ from sklearn.metrics import (
 # Bộ chỉ số đánh giá chuẩn theo mô tả BTL
 # - Chỉ số chính: macro_f1 (phản ánh công bằng cả 12 lớp dù dữ liệu mất cân bằng)
 # - Chỉ số phụ: accuracy, macro_precision, macro_recall
+# zero_division=0: lớp không được dự đoán lần nào (vd Dummy) có precision = 0, không in cảnh báo
 SCORING = {
-    "macro_f1": "f1_macro",
+    "macro_f1": make_scorer(f1_score, average="macro", zero_division=0),
     "accuracy": "accuracy",
-    "macro_precision": "precision_macro",
-    "macro_recall": "recall_macro",
+    "macro_precision": make_scorer(precision_score, average="macro", zero_division=0),
+    "macro_recall": make_scorer(recall_score, average="macro", zero_division=0),
 }
+
+# Độ lệch chuẩn qua các fold tính theo mẫu (ddof=1), giống notebook 06, để hai nhánh so sánh được
+STD_DDOF = 1
 
 
 # --------------------------------------------------------------------------- #
@@ -123,16 +128,16 @@ def evaluate_cv(
         "model": model_name,
         "params": params_str,
         "val_f1_mean": float(np.mean(val_f1)),
-        "val_f1_std": float(np.std(val_f1)),
+        "val_f1_std": float(np.std(val_f1, ddof=STD_DDOF)),
         "train_f1_mean": float(np.mean(train_f1)),
-        "train_f1_std": float(np.std(train_f1)),
+        "train_f1_std": float(np.std(train_f1, ddof=STD_DDOF)),
         "overfit_gap": float(np.mean(train_f1) - np.mean(val_f1)),
         "val_acc_mean": float(np.mean(val_acc)),
-        "val_acc_std": float(np.std(val_acc)),
+        "val_acc_std": float(np.std(val_acc, ddof=STD_DDOF)),
         "val_prec_mean": float(np.mean(val_prec)),
-        "val_prec_std": float(np.std(val_prec)),
+        "val_prec_std": float(np.std(val_prec, ddof=STD_DDOF)),
         "val_rec_mean": float(np.mean(val_rec)),
-        "val_rec_std": float(np.std(val_rec)),
+        "val_rec_std": float(np.std(val_rec, ddof=STD_DDOF)),
         "fit_time_mean": float(np.mean(fit_t)),
         "score_time_mean": float(np.mean(score_t)),
         "total_time": float(np.sum(fit_t) + np.sum(score_t)),

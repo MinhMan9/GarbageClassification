@@ -1,4 +1,4 @@
-# Thư viện cần cài: pip install -r requirements.txt
+# Thư viện cần cài: pip install -r requirements.txt   (cần Python >= 3.11: modules/classify.py dùng hashlib.file_digest)
 numpy>=1.24
 pandas>=2.0
 scikit-learn>=1.3
@@ -9,6 +9,9 @@ pyyaml>=6.0
 jupyter>=1.0
 kagglehub>=0.2  
 seaborn>=0.13.0,<1
+joblib>=1.3               # lưu mô hình bàn giao (06); dùng trực tiếp nên ghi rõ dù đi kèm scikit-learn
+threadpoolctl>=3.1        # giới hạn luồng BLAS (03, 04, 06)
+ipywidgets>=8.0           # thanh tiến trình tqdm trong notebook
 
 # Trích đặc trưng truyền thống
 scikit-image>=0.21

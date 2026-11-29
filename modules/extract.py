@@ -1,7 +1,7 @@
 """Trích đặc trưng (notebook 03: truyền thống; notebook 04: deep, phần "Deep" cuối file).
 
 # Traditional
-Đặc trưng: hog, sift_bovw, color_hist, color_moments, lbp và đặc trưng ghép hog_color.
+Đặc trưng lưu ra: hog, sift_bovw và hog_color (= hog ghép histogram màu HSV color_hist; color_hist không lưu riêng).
 Đầu vào là kết quả của 02_data_prep: data/processed/meta.csv (đường dẫn, nhãn, cột split = train/val/test)
 và data/processed/config.json (seed, img_size).
 Mọi đặc trưng được lưu thành artifacts/features/<tên>.npy (float32), dòng i ứng với dòng i của meta.csv
@@ -23,7 +23,6 @@ rồi chạy lại notebook 03 (chỉ đặc trưng bị ảnh hưởng mới c�
     [BOVW_FIT]    extract_sift_bovw  : fit từ điển trên (1: tập train | 2: train + val)
     [COLOR_HIST]  _color_hist_vector : histogram HSV (1: 3D 8x4x4 = 128 chiều | 2: từng kênh 16+8+8 = 32)
     [COLOR_REGION] _region           : vùng tính màu (1: cả ảnh | 2: 60% ở giữa, bớt ảnh hưởng của nền)
-    [LBP]         _lbp_vector        : (1: P8 R1 lưới 4x4 = 160 chiều | 2: toàn ảnh P8 R1 = 10 | 3: toàn ảnh P16 R2 = 18)
     [COMBINE]     combine_features   : ghép đặc trưng (1: L2-chuẩn hóa từng phần rồi nối | 2: nối thẳng)
 
 # Deep
@@ -48,7 +47,7 @@ import numpy as np
 import pandas as pd
 import yaml
 from PIL import Image
-from skimage.feature import hog, local_binary_pattern
+from skimage.feature import hog
 from sklearn.cluster import MiniBatchKMeans
 from threadpoolctl import threadpool_limits
 
@@ -145,13 +144,31 @@ def _run(func, items, cfg, centers=None, n_jobs=None):
         return list(ex.map(func, items, chunksize=32))
 
 
+# Đặc trưng truyền thống lưu ra ở notebook 03 -> các khối lựa chọn ảnh hưởng tới nó (ghi vào <tên>.json)
+TRADITIONAL = {
+    "hog": ["resize", "hog"],
+    "sift_bovw": ["resize", "sift_points", "bovw_fit"],
+    "hog_color": ["resize", "hog", "color_region", "color_hist", "combine"],
+}
+
+
+def _extract_keys(name):
+    """Các khóa của ACTIVE liên quan tới đặc trưng `name` (để .json không ghi cấu hình của đặc trưng khác)."""
+    if name in TRADITIONAL:
+        return TRADITIONAL[name]
+    if name in DEEP_MODELS:
+        return ["resize", "deep_size", "deep_norm"] + (["resnet_weights"] if name == "resnet50" else [])
+    return list(ACTIVE)
+
+
 def save_features(name, X, cfg, extra=None):
     """Lưu <features_dir>/<name>.npy (float32) và <name>.json (cấu hình đã dùng)."""
     fill_active()
     os.makedirs(cfg["features_dir"], exist_ok=True)
     X = np.ascontiguousarray(X, dtype=np.float32)
     np.save(os.path.join(cfg["features_dir"], f"{name}.npy"), X)
-    meta = {"name": name, "shape": list(X.shape), "prep": cfg["prep"], "extract": dict(ACTIVE),
+    extract = {k: ACTIVE[k] for k in _extract_keys(name) if k in ACTIVE}
+    meta = {"name": name, "shape": list(X.shape), "prep": cfg["prep"], "extract": extract,
             "img_size": cfg["img_size"], "seed": cfg["seed"], **(extra or {})}
     with open(os.path.join(cfg["features_dir"], f"{name}.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1, ensure_ascii=False, default=float)
@@ -267,10 +284,8 @@ def _encode_all(meta, centers, cfg):
 
 
 def extract_sift_bovw(meta, splits, cfg):
-    """SIFT + BoVW. Trả về dict {tên đặc trưng: (X, thống kê)}.
-
-    Final test không bao giờ được dùng để fit từ điển.
-    """
+    """SIFT + BoVW cho mọi ảnh trong meta. Trả về (X, thống kê). Final test không bao giờ được dùng để fit từ điển."""
+    t = time.time()
     # ===== [BOVW_FIT] CÁCH 1: fit từ điển chỉ trên tập train (ĐANG DÙNG) =====
     ACTIVE["bovw_fit"] = "train"
     centers = _fit_vocab(meta, splits["train"], cfg)
@@ -278,11 +293,12 @@ def extract_sift_bovw(meta, splits, cfg):
     # ACTIVE["bovw_fit"] = "train_val"
     # centers = _fit_vocab(meta, splits["train"] + splits["val"], cfg)
     # ===== hết [BOVW_FIT] =====
-    return {"sift_bovw": _encode_all(meta, centers, cfg)}
+    X, st = _encode_all(meta, centers, cfg)
+    return X, {**st, "seconds": round(time.time() - t, 1)}
 
 
 # --------------------------------------------------------------------------- #
-# Traditional: màu và kết cấu
+# Traditional: màu
 # --------------------------------------------------------------------------- #
 def _region(arr):
     """Vùng ảnh dùng để tính đặc trưng màu."""
@@ -315,42 +331,6 @@ def _color_hist_one(rel):
     return _color_hist_vector(_load(rel))
 
 
-def _color_moments_vector(img):
-    """Mean, std, skewness của 3 kênh Lab (9 chiều). Lab tránh được vấn đề Hue quay vòng."""
-    lab = _region(cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2LAB)).reshape(-1, 3).astype(np.float64)
-    mean = lab.mean(axis=0)
-    std = lab.std(axis=0)
-    skew = np.cbrt(((lab - mean) ** 3).mean(axis=0))
-    return np.concatenate([mean, std, skew]).astype(np.float32)
-
-
-def _color_moments_one(rel):
-    return _color_moments_vector(_load(rel))
-
-
-def _lbp_vector(gray):
-    """Histogram LBP "uniform" của ảnh xám uint8, mỗi ô một histogram chuẩn hóa tổng = 1."""
-    # ===== [LBP] CÁCH 1: P=8, R=1, lưới 4x4 ô -> 160 chiều (ĐANG DÙNG) =====
-    ACTIVE["lbp"] = "p8r1_grid4x4"
-    P, R, grid = 8, 1, 4
-    # ===== [LBP] CÁCH 2: P=8, R=1, toàn ảnh -> 10 chiều (đang tắt) =====
-    # ACTIVE["lbp"] = "p8r1_global"
-    # P, R, grid = 8, 1, 1
-    # ===== [LBP] CÁCH 3: P=16, R=2, toàn ảnh -> 18 chiều (đang tắt) =====
-    # ACTIVE["lbp"] = "p16r2_global"
-    # P, R, grid = 16, 2, 1
-    # ===== hết [LBP] =====
-    lbp = local_binary_pattern(gray, P, R, method="uniform").astype(np.int64)
-    nb = P + 2
-    hs = [np.bincount(cell.ravel(), minlength=nb) / cell.size
-          for row in np.array_split(lbp, grid, axis=0) for cell in np.array_split(row, grid, axis=1)]
-    return np.concatenate(hs).astype(np.float32)
-
-
-def _lbp_one(rel):
-    return _lbp_vector(_gray(_load(rel)))
-
-
 def combine_features(parts):
     """Ghép các ma trận đặc trưng (cùng số dòng) thành một."""
     # ===== [COMBINE] CÁCH 1: L2-chuẩn hóa từng dòng của mỗi phần rồi nối (ĐANG DÙNG) =====
@@ -365,11 +345,11 @@ def combine_features(parts):
 # --------------------------------------------------------------------------- #
 # Điều phối
 # --------------------------------------------------------------------------- #
-_SIMPLE = {"hog": _hog_one, "color_hist": _color_hist_one, "color_moments": _color_moments_one, "lbp": _lbp_one}
+_SIMPLE = {"hog": _hog_one, "color_hist": _color_hist_one}
 
 
 def extract_simple(name, meta, cfg, n_jobs=None):
-    """Trích một trong các đặc trưng hog / color_hist / color_moments / lbp cho mọi ảnh trong meta.
+    """Trích một trong các đặc trưng hog / color_hist cho mọi ảnh trong meta.
 
     Trả về (X, thống kê). Dòng i của X ứng với dòng i của meta.
     """
@@ -382,7 +362,7 @@ def extract_simple(name, meta, cfg, n_jobs=None):
 def feature_summary(cfg, names=None):
     """Bảng tóm tắt các đặc trưng đã lưu trong features_dir: số chiều, dung lượng, dòng toàn 0, cấu hình đã dùng.
 
-    names: chỉ lấy các đặc trưng này (vd list(DEEP_MODELS)); bỏ trống = mọi đặc trưng.
+    names: chỉ lấy các đặc trưng này (vd list(TRADITIONAL), list(DEEP_MODELS)); bỏ trống = mọi đặc trưng.
     """
     rows = []
     for fn in sorted(os.listdir(cfg["features_dir"])):
@@ -393,8 +373,9 @@ def feature_summary(cfg, names=None):
         X = load_features(meta["name"], cfg)
         rows.append({"đặc trưng": meta["name"], "số dòng": X.shape[0], "số chiều": X.shape[1],
                      "MB": round(X.nbytes / 1e6, 1), "dòng toàn 0": int((~X.any(axis=1)).sum()),
-                     "giây": meta.get("seconds"), "ảnh không có descriptor": meta.get("images_without_descriptors"),
-                     "resize": meta["extract"].get("resize")})
+                     "giây": meta.get("seconds"),
+                     "cấu hình": ", ".join(f"{k}={meta['extract'][k]}" for k in _extract_keys(meta["name"])
+                                           if k in meta["extract"])})
     df = pd.DataFrame(rows).set_index("đặc trưng")
     return df if names is None else df.dropna(axis=1, how="all")
 
@@ -404,8 +385,6 @@ def fill_active():
     img = Image.new("RGB", (224, 224), (128, 128, 128))
     _hog_vector(img)
     _color_hist_vector(img)
-    _color_moments_vector(img)
-    _lbp_vector(_gray(img))
     _sift_descriptors(_gray(img))
     _resize(img, 8)
     _fill_deep_active()
@@ -480,75 +459,6 @@ def show_sift_demo(cfg, rel, idx, X_bovw):
     ax[2].set_xlabel("chỉ số từ thị giác (cụm KMeans)")
     fig.tight_layout()
     return fig
-
-
-def show_color_hist_demo(cfg, examples):
-    """Mỗi ví dụ một hàng: ảnh + histogram HSV, mỗi cột tô bằng màu tâm của bin."""
-    import matplotlib.pyplot as plt
-    fill_active()
-    bins = (8, 4, 4)                                   # khớp [COLOR_HIST] cách 1
-    centers = np.stack(np.meshgrid(*[(np.arange(b) + 0.5) / b for b in bins], indexing="ij"), -1).reshape(-1, 3)
-    hsv = np.stack([centers[:, 0] * 180, centers[:, 1] * 255, np.maximum(centers[:, 2], 0.25) * 255], -1)
-    rgb = cv2.cvtColor(hsv.astype(np.uint8)[None], cv2.COLOR_HSV2RGB)[0] / 255.0
-    fig, ax = plt.subplots(len(examples), 2, figsize=(13, 2.3 * len(examples)),
-                           gridspec_kw={"width_ratios": [1, 6]}, squeeze=False)
-    for r, (_, rel, lab) in enumerate(examples):
-        img = _load_cfg_image(cfg, rel)
-        h = _color_hist_vector(img)
-        ax[r][0].imshow(img); ax[r][0].set_title(lab, fontsize=9); ax[r][0].axis("off")
-        if ACTIVE["color_hist"] == "hsv3d_8x4x4":
-            ax[r][1].bar(range(len(h)), h, width=1.0, color=rgb, edgecolor="0.4", linewidth=0.3)
-        else:
-            ax[r][1].bar(range(len(h)), h, width=1.0)
-        ax[r][1].set_xlim(-1, len(h)); ax[r][1].set_ylabel("tỷ lệ pixel")
-    ax[-1][1].set_xlabel("bin (H chạy chậm nhất: 8 khoảng màu; trong mỗi khoảng là 4 S x 4 V)")
-    fig.suptitle(f"Histogram màu HSV ({ACTIVE['color_hist']}, vùng: {ACTIVE['color_region']})", fontsize=10)
-    fig.tight_layout()
-    return fig
-
-
-def color_moments_by_class(X_cm, meta):
-    """Trung bình 9 color moments theo lớp (để thấy màu phân biệt lớp nào)."""
-    cols = [f"{s}_{c}" for s in ["mean", "std", "skew"] for c in ["L", "a", "b"]]
-    df = pd.DataFrame(X_cm.astype(np.float64), columns=cols)
-    df["lớp"] = meta["label"].values
-    return df.groupby("lớp")[cols].mean().round(1)
-
-
-def show_lbp_demo(cfg, rel):
-    """Ảnh xám -> ảnh mã LBP (kèm lưới ô) -> histogram LBP của vài ô."""
-    import matplotlib.pyplot as plt
-    fill_active()
-    P, R = (16, 2) if ACTIVE["lbp"].startswith("p16") else (8, 1)
-    grid = 4 if ACTIVE["lbp"].endswith("grid4x4") else 1
-    gray = _gray(_load_cfg_image(cfg, rel))
-    lbp = local_binary_pattern(gray, P, R, method="uniform")
-    vec = _lbp_vector(gray)
-    nb = P + 2
-    fig, ax = plt.subplots(1, 3, figsize=(14, 3.6), gridspec_kw={"width_ratios": [1, 1, 2]})
-    ax[0].imshow(gray, cmap="gray"); ax[0].set_title("Ảnh xám"); ax[0].axis("off")
-    ax[1].imshow(lbp, cmap="nipy_spectral", vmin=0, vmax=nb - 1); ax[1].axis("off")
-    ax[1].set_title(f"Mã LBP mỗi pixel (0..{nb - 1})")
-    for k in range(1, grid):
-        ax[1].axhline(k * gray.shape[0] / grid, color="white", lw=1)
-        ax[1].axvline(k * gray.shape[1] / grid, color="white", lw=1)
-    cells = [0, grid * grid // 2 + grid // 2] if grid > 1 else [0]
-    w = 0.8 / len(cells)
-    for n, c in enumerate(cells):
-        ax[2].bar(np.arange(nb) + n * w, vec[c * nb:(c + 1) * nb], width=w, label=f"ô {c}")
-    ax[2].set_xticks(range(nb))
-    ax[2].set_xticklabels([str(i) for i in range(P + 1)] + ["không\nuniform"], fontsize=8)
-    ax[2].set_xlabel("mã uniform = số bit 1 trong vòng lân cận (0 = điểm sáng, P = điểm tối/phẳng)")
-    ax[2].set_ylabel("tỷ lệ pixel"); ax[2].legend()
-    ax[2].set_title(f"Histogram LBP từng ô (P={P}, R={R}, lưới {grid}x{grid} -> {len(vec)} chiều)")
-    fig.tight_layout()
-    return fig
-
-
-def norm_table(named_parts):
-    """Độ dài (chuẩn L2) trung bình mỗi dòng của từng ma trận đặc trưng, trước khi ghép."""
-    return pd.DataFrame({name: {"số chiều": X.shape[1], "chuẩn L2 trung bình": float(np.linalg.norm(X, axis=1).mean())}
-                         for name, X in named_parts.items()}).T.round(3)
 
 
 # =========================================================================== #
