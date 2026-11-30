@@ -14,15 +14,15 @@ E & EfficientNet-B0 & Chuẩn hóa, Logistic Regression ($C=1$)\\\bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Kết quả}
+\subsection{Kết quả tổng hợp}
 \begin{table}[H]\centering\small
 \caption{Kết quả trên final test (3\,174 ảnh).}\label{tab:final}
 \begin{tabular}{lccccc}\toprule
 Cấu hình & Macro-F1 CV & Macro-F1 test & Accuracy & Macro-P & Macro-R\\\midrule
-C: ResNet-50 & 0.9451 & \textbf{0.9557} & 0.9682 & 0.9556 & 0.9558\\
-D: ViT-B/16 & 0.9440 & 0.9477 & 0.9631 & 0.9466 & 0.9490\\
-E: EfficientNet-B0 & 0.9401 & 0.9418 & 0.9590 & 0.9423 & 0.9416\\
-A: SIFT-BoVW & 0.5764 & 0.6092 & 0.7060 & 0.6229 & 0.6019\\
+C: ResNet-50 & 0.9452 & \textbf{0.9557} & 0.9682 & 0.9556 & 0.9558\\
+D: ViT-B/16 & 0.9443 & 0.9474 & 0.9628 & 0.9464 & 0.9485\\
+E: EfficientNet-B0 & 0.9404 & 0.9422 & 0.9594 & 0.9427 & 0.9420\\
+A: SIFT-BoVW & 0.5765 & 0.6089 & 0.7057 & 0.6226 & 0.6015\\
 B: HOG & 0.5499 & 0.5790 & 0.6903 & 0.5966 & 0.5705\\
 \bottomrule\end{tabular}
 \end{table}
@@ -34,8 +34,34 @@ B: HOG & 0.5499 & 0.5790 & 0.6903 & 0.5966 & 0.5705\\
 
 Nhận xét:
 \begin{itemize}
-    \item Cấu hình học sâu thấp nhất (EfficientNet-B0, 0.9418) vẫn cao hơn cấu hình truyền thống tốt nhất (SIFT-BoVW, 0.6092) khoảng 33 điểm phần trăm.
+    \item Cấu hình học sâu thấp nhất (EfficientNet-B0, 0.9422) vẫn cao hơn cấu hình truyền thống tốt nhất (SIFT-BoVW, 0.6089) khoảng 33 điểm phần trăm.
     \item Trong nhóm học sâu, ResNet-50 cao nhất; chênh lệch giữa ba mạng tối đa khoảng 1.4 điểm phần trăm và chưa được kiểm định ý nghĩa thống kê.
     \item Trong nhóm truyền thống, SIFT-BoVW cao hơn HOG khoảng 3 điểm phần trăm.
     \item Macro-F1 test của cả năm cấu hình đều cao hơn kết quả cross-validation và thứ tự giữa các cấu hình không đổi.
 \end{itemize}
+
+\subsection{Kết quả theo từng lớp}
+Bảng~\ref{tab:final_class} so sánh F1 trên final test theo lớp của cấu hình tốt nhất mỗi hướng (C và A) cùng cấu hình D được dùng trong ứng dụng.
+
+\begin{table}[H]\centering\small
+\caption{F1 theo lớp trên final test, sắp theo F1 của cấu hình C.}\label{tab:final_class}
+\begin{tabular}{lrccc}\toprule
+Lớp & Số ảnh & C: ResNet-50 & D: ViT-B/16 & A: SIFT-BoVW\\\midrule
+\texttt{plastic} & 180 & 0.8975 & 0.8729 & 0.5412\\
+\texttt{white-glass} & 159 & 0.9154 & 0.9154 & 0.6178\\
+\texttt{metal} & 167 & 0.9249 & 0.8997 & 0.5206\\
+\texttt{paper} & 222 & 0.9438 & 0.9269 & 0.5882\\
+\texttt{cardboard} & 187 & 0.9519 & 0.9365 & 0.6244\\
+\texttt{trash} & 145 & 0.9622 & 0.9495 & 0.6566\\
+\texttt{brown-glass} & 124 & 0.9639 & 0.9558 & 0.4721\\
+\texttt{green-glass} & 128 & 0.9685 & 0.9728 & 0.3662\\
+\texttt{shoes} & 401 & 0.9802 & 0.9888 & 0.7449\\
+\texttt{biological} & 207 & 0.9807 & 0.9854 & 0.5819\\
+\texttt{battery} & 196 & 0.9845 & 0.9720 & 0.7053\\
+\texttt{clothes} & 1\,058 & 0.9943 & 0.9929 & 0.8871\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{sloppypar}
+Kết quả theo lớp trên final test lặp lại xu hướng đã thấy trên development. Với cấu hình C, ba lớp khó nhất là \texttt{plastic}, \texttt{white-glass} và \texttt{metal}; các cặp nhầm nhiều nhất là \texttt{cardboard}$\to$\texttt{paper} (9 ảnh), \texttt{plastic}$\to$\texttt{white-glass} (9 ảnh) và \texttt{white-glass}$\to$\texttt{plastic} (8 ảnh). Tổng cộng C dự đoán sai 101 ảnh, còn D sai 118 ảnh. Ở hướng truyền thống, hai lớp thủy tinh màu có F1 thấp nhất (\texttt{green-glass} 0.3662, \texttt{brown-glass} 0.4721), trong khi đặc trưng học sâu phân biệt được hai lớp này với F1 trên 0.95.
+\end{sloppypar}

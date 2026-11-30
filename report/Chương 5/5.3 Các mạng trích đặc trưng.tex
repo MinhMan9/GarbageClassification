@@ -2,7 +2,7 @@
 Hình minh họa của mỗi mạng gồm ảnh đầu vào, vector đặc trưng và năm lớp ImageNet có điểm cao nhất khi tạm gắn lại lớp phân loại gốc. Năm lớp này chỉ để kiểm tra trọng số và chuẩn hóa, không dùng làm đặc trưng.
 
 \subsection{ResNet-50}
-ResNet-50 là mạng tích chập 50 lớp, khoảng 25.6 triệu tham số. Điểm chính là kết nối tắt: mỗi khối học phần chênh lệch $F(x)$ rồi cộng vào đầu vào,
+ResNet-50~\cite{he2016resnet} là mạng tích chập 50 lớp, khoảng 25.6 triệu tham số. Điểm chính là kết nối tắt: mỗi khối học phần chênh lệch $F(x)$ rồi cộng vào đầu vào,
 \[
 y = x + F(x),
 \]
@@ -14,7 +14,7 @@ nhờ đó mạng sâu vẫn huấn luyện được. Bản đồ đặc trưng 
 \end{figure}
 
 \subsection{EfficientNet-B0}
-EfficientNet co giãn đồng thời độ sâu, độ rộng và độ phân giải theo một tỷ lệ cố định (compound scaling). B0 là bản nhỏ nhất, khoảng 5.3 triệu tham số. Khối cơ bản là MBConv: tích chập depthwise kèm cơ chế squeeze-and-excitation để chọn kênh quan trọng. Bản đồ đặc trưng $7\times7\times1280$ qua global average pooling thành vector 1\,280 chiều.
+EfficientNet~\cite{tan2019efficientnet} co giãn đồng thời độ sâu, độ rộng và độ phân giải theo một tỷ lệ cố định (compound scaling). B0 là bản nhỏ nhất, khoảng 5.3 triệu tham số. Khối cơ bản là MBConv: tích chập depthwise kèm cơ chế squeeze-and-excitation để chọn kênh quan trọng. Bản đồ đặc trưng $7\times7\times1280$ qua global average pooling thành vector 1\,280 chiều.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 5/pic/effnet_demo.png}
@@ -22,7 +22,7 @@ EfficientNet co giãn đồng thời độ sâu, độ rộng và độ phân gi
 \end{figure}
 
 \subsection{Vision Transformer (ViT-B/16)}
-ViT không dùng tích chập. Ảnh $224\times224$ được cắt thành 196 mảnh $16\times16$, mỗi mảnh chiếu thành một token 768 chiều kèm thông tin vị trí. Thêm token \texttt{[CLS]}, 197 token đi qua 12 lớp Transformer; cơ chế self-attention cho phép mỗi token quan sát mọi token khác ngay từ lớp đầu. Đặc trưng là token \texttt{[CLS]} sau LayerNorm cuối, 768 chiều. Bản ViT-B/16 sử dụng chỉ được huấn luyện trước trên ImageNet-1k và chỉ nhận ảnh $224\times224$.
+ViT~\cite{dosovitskiy2021vit} không dùng tích chập. Ảnh $224\times224$ được cắt thành 196 mảnh $16\times16$, mỗi mảnh chiếu thành một token 768 chiều kèm thông tin vị trí. Thêm token \texttt{[CLS]}, 197 token đi qua 12 lớp Transformer; cơ chế self-attention cho phép mỗi token quan sát mọi token khác ngay từ lớp đầu. Đặc trưng là token \texttt{[CLS]} sau LayerNorm cuối, 768 chiều. Bản ViT-B/16 sử dụng chỉ được huấn luyện trước trên ImageNet-1k và chỉ nhận ảnh $224\times224$.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 5/pic/vit_demo.png}

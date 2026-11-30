@@ -6,9 +6,9 @@
 \small\begin{tabular}{@{}llcc@{}}\toprule
 Bộ phân loại & Đặc trưng & Macro-F1 ($\bar m\pm\mathrm{SD}$) & Accuracy\\\midrule
 Dummy - most frequent & Không dùng & 0.0416 $\pm$ 0.0000 & 0.3331\\
-Dummy - stratified & Không dùng & 0.0793 $\pm$ 0.0038 & 0.1561\\
-Logistic Regression & SIFT-BoVW & 0.4600 $\pm$ 0.0051 & 0.5628\\
-Logistic Regression & HOG & 0.3232 $\pm$ 0.0087 & 0.4662\\\bottomrule
+Dummy - stratified & Không dùng & 0.0793 $\pm$ 0.0043 & 0.1561\\
+Logistic Regression & SIFT-BoVW & 0.4599 $\pm$ 0.0056 & 0.5630\\
+Logistic Regression & HOG & 0.3232 $\pm$ 0.0109 & 0.4661\\\bottomrule
 \end{tabular}\end{table}
 
-Bảng~\ref{tab:tradbase} cho thấy Dummy most-frequent đạt Accuracy $0.3331$ nhưng Macro-F1 chỉ $0.0416$, minh họa hạn chế của Accuracy khi dữ liệu mất cân bằng. Với LR, SIFT-BoVW đạt Macro-F1 cao hơn HOG khoảng 13.68 điểm phần trăm. Trên HOG, Macro-F1 huấn luyện đạt $1.0000$, trong khi Macro-F1 xác thực chỉ đạt $0.3232$, tạo khoảng cách 67.68 điểm phần trăm. Đây là dấu hiệu quá khớp (overfitting) và là cơ sở để khảo sát mức chính quy hóa (regularization).
+Bảng~\ref{tab:tradbase} cho thấy Dummy most-frequent đạt Accuracy $0.3331$ nhưng Macro-F1 chỉ $0.0416$, minh họa hạn chế của Accuracy khi dữ liệu mất cân bằng. Với LR, SIFT-BoVW đạt Macro-F1 cao hơn HOG khoảng 13.67 điểm phần trăm. Trên HOG, Macro-F1 huấn luyện đạt $1.0000$, trong khi Macro-F1 xác thực chỉ đạt $0.3232$, tạo khoảng cách 67.68 điểm phần trăm. Đây là dấu hiệu quá khớp (overfitting) và là cơ sở để khảo sát mức chính quy hóa (regularization).

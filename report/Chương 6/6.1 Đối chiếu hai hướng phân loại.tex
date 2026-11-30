@@ -8,15 +8,15 @@ Bảng~\ref{tab:cross} tổng hợp các cấu hình đại diện của hai hư
 \begin{tabularx}{\linewidth}{@{}Xcccc@{}}\toprule
 Cấu hình & Macro-F1 & Accuracy & Macro-P & Macro-R\\\midrule
 Dummy most-frequent & $0.0416\pm0.0000$ & 0.3331 & 0.0278 & 0.0833\\\midrule
-SIFT-BoVW + LR & $0.5111\pm0.0053$ & 0.6086 & 0.5039 & 0.5245\\
-SIFT-BoVW + SVM RBF & $0.5715\pm0.0108$ & 0.6772 & 0.5886 & 0.5627\\
-SIFT-BoVW + PCA 256 + SVM RBF & \textbf{$0.5764\pm0.0063$} & 0.6787 & 0.5915 & 0.5694\\
-HOG + PCA 128 + SVM RBF & $0.5499\pm0.0096$ & 0.6748 & 0.5654 & 0.5444\\\midrule
-ViT-B/16 + LR (sau tuning) & $0.9440\pm0.0034$ & 0.9614 & 0.9451 & 0.9435\\
-ResNet50 + LinearSVC (sau tuning) & \textbf{$0.9451\pm0.0030$} & 0.9618 & 0.9482 & 0.9429\\
-ResNet50 + RF (sau tuning) & $0.9051\pm0.0040$ & 0.9325 & 0.9148 & 0.8975\\\bottomrule
+SIFT-BoVW + LR & $0.5107\pm0.0060$ & 0.6083 & 0.5036 & 0.5241\\
+SIFT-BoVW + SVM RBF & $0.5715\pm0.0118$ & 0.6770 & 0.5887 & 0.5626\\
+SIFT-BoVW + PCA 256 + SVM RBF & \textbf{$0.5765\pm0.0071$} & 0.6788 & 0.5915 & 0.5694\\
+HOG + PCA 128 + SVM RBF & $0.5499\pm0.0107$ & 0.6748 & 0.5654 & 0.5444\\\midrule
+ViT-B/16 + LR (sau tuning) & $0.9443\pm0.0038$ & 0.9616 & 0.9454 & 0.9438\\
+ResNet50 + LinearSVC (sau tuning) & \textbf{$0.9452\pm0.0028$} & 0.9619 & 0.9484 & 0.9430\\
+ResNet50 + RF (sau tuning) & $0.9092\pm0.0049$ & 0.9354 & 0.9186 & 0.9013\\\bottomrule
 \end{tabularx}
-\par\smallskip\footnotesize Macro-P và Macro-R lần lượt là Macro-Precision và Macro-Recall. SD của các cấu hình truyền thống dùng \texttt{ddof=0}; SD của các cấu hình học sâu và Dummy trong bảng này dùng \texttt{ddof=1}. Kết quả sau tuning là kết quả quy trình lựa chọn siêu tham số theo từng fold ngoài.
+\par\smallskip\footnotesize Macro-P và Macro-R lần lượt là Macro-Precision và Macro-Recall. SD của mọi cấu hình đều tính với \texttt{ddof=1}. Kết quả sau tuning là kết quả quy trình lựa chọn siêu tham số theo từng fold ngoài.
 \end{table}
 
 \begin{figure}[H]\centering
@@ -24,19 +24,19 @@ ResNet50 + RF (sau tuning) & $0.9051\pm0.0040$ & 0.9325 & 0.9148 & 0.8975\\\bott
 \caption{So sánh Macro-F1 của các cấu hình đại diện trên \textit{development}}\label{fig:comparison-selected}
 \end{figure}
 
-Trong phạm vi các cấu hình đã khảo sát, SIFT-BoVW + PCA 256 + SVM RBF đạt Macro-F1 trung bình cao nhất ở hướng truyền thống ($0.5764$), còn ResNet50 + LinearSVC sau điều chỉnh siêu tham số dẫn đầu hướng học sâu ($0.9451$). Chênh lệch Macro-F1 trung bình là khoảng 36.87 điểm phần trăm trên dev. Đây là chênh lệch giữa hai cấu hình hoàn chỉnh, không phải ước lượng riêng ảnh hưởng của phương pháp trích xuất đặc trưng.
+Trong phạm vi các cấu hình đã khảo sát, SIFT-BoVW + PCA 256 + SVM RBF đạt Macro-F1 trung bình cao nhất ở hướng truyền thống ($0.5765$), còn ResNet50 + LinearSVC sau điều chỉnh siêu tham số dẫn đầu hướng học sâu ($0.9452$). Chênh lệch Macro-F1 trung bình là khoảng 36.87 điểm phần trăm trên dev. Đây là chênh lệch giữa hai cấu hình hoàn chỉnh, không phải ước lượng riêng ảnh hưởng của phương pháp trích xuất đặc trưng.
 
 \subsection{Phân tích vai trò của biểu diễn và bộ phân loại}
-Đối chiếu theo từng họ bộ phân loại cho thấy ngay cả các cấu hình học sâu ban đầu cũng đạt Macro-F1 cao hơn các cấu hình truyền thống sau điều chỉnh siêu tham số trong phạm vi khảo sát (Bảng~\ref{tab:trad-six} và Bảng~\ref{tab:deep9}). Với LR, giá trị cao nhất trên đặc trưng học sâu là $0.9411$ so với $0.5111$ trên đặc trưng truyền thống; với SVM là $0.9417$ so với $0.5715$; với RF là $0.9082$ so với $0.4932$. Tuy nhiên, các họ bộ phân loại này khác về siêu tham số, trọng số lớp và biến thể SVM, nên đây là đối chiếu mô tả, không phải thí nghiệm chỉ thay đổi đặc trưng.
+Đối chiếu theo từng họ bộ phân loại cho thấy ngay cả các cấu hình học sâu ban đầu cũng đạt Macro-F1 cao hơn các cấu hình truyền thống sau điều chỉnh siêu tham số trong phạm vi khảo sát (Bảng~\ref{tab:trad-six} và Bảng~\ref{tab:deep9}). Với LR, giá trị cao nhất trên đặc trưng học sâu là $0.9409$ so với $0.5107$ trên đặc trưng truyền thống; với SVM là $0.9419$ so với $0.5715$; với RF là $0.9073$ so với $0.4909$. Tuy nhiên, các họ bộ phân loại này khác về siêu tham số, trọng số lớp và biến thể SVM, nên đây là đối chiếu mô tả, không phải thí nghiệm chỉ thay đổi đặc trưng.
 
 Các bộ phân loại tuyến tính đạt kết quả cao trên cả ba đặc trưng học sâu, trong khi RF thấp hơn. Một cách giải thích có thể là các mô hình tiền huấn luyện đã tạo ra biểu diễn giúp phân biệt các lớp bằng ranh giới quyết định tuyến tính. Tuy nhiên, thí nghiệm chưa đo trực tiếp khả năng phân tách giữa các lớp trong không gian đặc trưng, nên đây chỉ là giả thuyết giải thích kết quả.
 
 \subsection{So sánh lỗi phân loại và vai trò của thông tin màu}
-Ở hướng truyền thống, SIFT-BoVW + SVM RBF thường nhầm \texttt{green-glass} với \texttt{brown-glass} theo cả hai hướng; F1 của \texttt{green-glass} chỉ khoảng $0.345$. Thí nghiệm HOG kết hợp histogram màu HSV cho thấy cải thiện Macro-F1 10.87 điểm phần trăm, nhưng chưa xác định mức cải thiện riêng trên từng lớp thủy tinh. Ở hai cấu hình học sâu được chọn, nhầm lẫn giữa \texttt{plastic} và \texttt{white-glass} vẫn nổi bật dù Macro-F1 tổng thể cao. Chưa có thí nghiệm loại bỏ thông tin màu trên đặc trưng học sâu để đối chiếu riêng ảnh hưởng của màu sắc.
+Ở hướng truyền thống, SIFT-BoVW + SVM RBF thường nhầm \texttt{green-glass} với \texttt{brown-glass} theo cả hai hướng; F1 của \texttt{green-glass} chỉ khoảng $0.346$; bổ sung histogram màu vào HOG giúp Macro-F1 tăng rõ (Mục~\ref{subsec:color}). Ở hai cấu hình học sâu được chọn, nhầm lẫn giữa \texttt{plastic} và \texttt{white-glass} vẫn nổi bật dù Macro-F1 tổng thể cao. Chưa có thí nghiệm loại bỏ thông tin màu trên đặc trưng học sâu để đối chiếu riêng ảnh hưởng của màu sắc.
 
 Phép đối chiếu trên dựa vào các ma trận nhầm lẫn và chỉ số tổng hợp của từng hướng. Dự đoán OOF giữa hai hướng chưa được ghép theo MD5 để kiểm tra từng ảnh, nên chưa xác định được những ảnh cụ thể được dự đoán đúng thêm khi chuyển sang đặc trưng học sâu.
 
 \subsection{Đối chiếu hiệu quả giảm chiều và chi phí tính toán}
-Hiệu quả giảm chiều phụ thuộc vào loại đặc trưng và bộ phân loại. Trên SIFT-BoVW + SVM RBF, giảm từ 500 xuống 128 chiều giúp duy trì Macro-F1 gần với cấu hình không PCA; trên ViT-B/16 + LR, giảm từ 768 xuống 512 chiều làm Macro-F1 giảm khoảng 0.23 điểm phần trăm, còn giảm xuống 256 chiều làm chỉ số này giảm khoảng 2.04 điểm phần trăm. Không có một số chiều PCA phù hợp cho mọi cấu hình. Việc giữ lại tỷ lệ phương sai cao cũng không bảo đảm duy trì đầy đủ thông tin hữu ích cho phân loại.
+Hiệu quả giảm chiều phụ thuộc vào loại đặc trưng và bộ phân loại. Trên SIFT-BoVW + SVM RBF, giảm từ 500 xuống 128 chiều giúp duy trì Macro-F1 gần với cấu hình không PCA; trên ViT-B/16 + LR, giảm từ 768 xuống 512 chiều làm Macro-F1 giảm khoảng 0.16 điểm phần trăm, còn giảm xuống 256 chiều làm chỉ số này giảm khoảng 2.04 điểm phần trăm. Không có một số chiều PCA phù hợp cho mọi cấu hình. Việc giữ lại tỷ lệ phương sai cao cũng không bảo đảm duy trì đầy đủ thông tin hữu ích cho phân loại.
 
 Về chi phí tính toán, hướng truyền thống cần trích xuất HOG hoặc SIFT từ ảnh; hướng học sâu cần chạy mô hình tiền huấn luyện để tạo vector đặc trưng trước khi phân loại. Thời gian huấn luyện các bộ phân loại được đo trong những điều kiện phần cứng và mức chạy song song chưa đồng nhất, đồng thời thường không bao gồm thời gian trích xuất đặc trưng. Do đó, không thể kết luận toàn bộ quy trình học sâu nhanh hơn hay chậm hơn hướng truyền thống chỉ dựa trên thời gian huấn luyện bộ phân loại. Để đánh giá chi phí triển khai, cần đo thời gian xử lý từ ảnh đầu vào đến dự đoán, mức sử dụng RAM lớn nhất, dung lượng mô hình và số ảnh xử lý mỗi giây trên cùng phần cứng.

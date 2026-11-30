@@ -2,4 +2,4 @@
 \label{subsec:color}
 HOG và SIFT-BoVW trong thí nghiệm ban đầu được trích xuất từ ảnh xám. Để khảo sát việc bổ sung màu sắc, nghiên cứu giữ LR với $C=0.0001$ và so sánh HOG với HOG ghép histogram màu HSV 128 chiều. Hai nhóm đặc trưng được chuẩn hóa L2 riêng trước khi ghép.
 
-Macro-F1 tăng từ $0.3952\pm0.0099$ lên $0.5039\pm0.0071$ (10.87 điểm phần trăm), còn Accuracy tăng từ $0.5175$ lên $0.5986$. Kết quả cho thấy cấu hình bổ sung thông tin màu có hiệu năng cao hơn. Tuy nhiên, phép ghép cũng thay đổi cách biểu diễn vector; chưa có kết quả theo từng lớp của HOG kết hợp màu để xác định mức cải thiện riêng đối với các lớp thủy tinh.
+Macro-F1 tăng từ $0.3952\pm0.0108$ lên $0.5033\pm0.0080$ (10.81 điểm phần trăm), còn Accuracy tăng từ $0.5176$ lên $0.5983$. Kết quả cho thấy cấu hình bổ sung thông tin màu có hiệu năng cao hơn. Tuy nhiên, phép ghép cũng thay đổi cách biểu diễn vector; chưa có kết quả theo từng lớp của HOG kết hợp màu để xác định mức cải thiện riêng đối với các lớp thủy tinh.

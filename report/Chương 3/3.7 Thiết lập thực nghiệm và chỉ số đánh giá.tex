@@ -1,30 +1,14 @@
 \section{Thiết lập thực nghiệm và chỉ số đánh giá}
 \label{sec:protocol}
 \subsection{Dữ liệu và biểu diễn đặc trưng}
-Bộ dữ liệu sau khi làm sạch và loại ảnh trùng gồm 15\,866 ảnh thuộc 12 lớp. Trong đó, tập development (dev) gồm 12\,692 ảnh, tương ứng khoảng 80\% dữ liệu (10\,153 ảnh train và 2\,539 ảnh validation ở lần chia ban đầu). Tập kiểm tra cuối cùng (final test) gồm 3\,174 ảnh còn lại, được giữ riêng và không dùng để lựa chọn mô hình.
-
-\begin{table}[H]\centering
-\caption{Các loại đặc trưng được sử dụng trong hai hướng phân loại.}
-\label{tab:features}
-\small\begin{tabularx}{\linewidth}{@{}lclX@{}}\toprule
-Nhánh & Đặc trưng & Số chiều & Bản chất và lưu ý\\\midrule
-Truyền thống & HOG & 8\,100 & Phân bố hướng gradient trên ảnh xám 128$\times$128; không trực tiếp sử dụng thông tin màu.\\
-Truyền thống & SIFT-BoVW & 500 & Histogram của các từ thị giác (visual words) tạo từ đặc trưng dense SIFT trên ảnh 224$\times$224; từ điển được học bằng \texttt{MiniBatchKMeans}.\\
-Truyền thống & HOG + màu & 8\,228 & Ghép HOG với histogram màu HSV 128 chiều sau khi chuẩn hóa L2 từng nhóm đặc trưng.\\
-Học sâu & ResNet50 & 2\,048 & Vector đặc trưng do CNN tiền huấn luyện trên ImageNet tạo ra.\\
-Học sâu & EfficientNet-B0 & 1\,280 & Vector đặc trưng do CNN tiền huấn luyện trên ImageNet tạo ra.\\
-Học sâu & ViT-B/16 & 768 & Vector đặc trưng từ Vision Transformer tiền huấn luyện trên ImageNet.\\\bottomrule
-\end{tabularx}
-\end{table}
-
-HOG và SIFT-BoVW sử dụng cách trích xuất và kích thước ảnh đầu vào khác nhau; ba mô hình trích xuất đặc trưng học sâu cũng khác về kiến trúc và số chiều. Do đó, phép so sánh giữa các cấu hình không cô lập riêng ảnh hưởng của một yếu tố nếu nhiều thành phần được thay đổi đồng thời.
+Mọi thí nghiệm khảo sát dùng tập development gồm 12\,692 ảnh (Bảng~\ref{tab:split_size}); tập final test gồm 3\,174 ảnh chỉ được mở ở Bảng~\ref{tab:final}. Hướng truyền thống dùng HOG (8\,100 chiều) và SIFT-BoVW (500 chiều), mô tả ở Chương~\ref{sec:traditional}; hướng học sâu dùng vector đặc trưng của ResNet50 (2\,048 chiều), EfficientNet-B0 (1\,280 chiều) và ViT-B/16 (768 chiều), mô tả ở Chương~\ref{sec:deep}. Các đặc trưng khác nhau về cách trích xuất, kích thước ảnh đầu vào và số chiều, nên phép so sánh giữa các cấu hình không cô lập riêng ảnh hưởng của một yếu tố khi nhiều thành phần được thay đổi đồng thời.
 
 \subsection{Quy trình huấn luyện và đánh giá}
-Trên tập dev, các mô hình được đánh giá bằng kiểm định chéo phân tầng 5 fold (5-fold stratified cross-validation, CV) với \texttt{StratifiedKFold}, \texttt{shuffle=True} và \texttt{random\_state=42}. Ở mỗi lượt, bốn fold được dùng để huấn luyện và fold còn lại dùng để xác thực. Số ảnh xác thực lần lượt là 2\,539, 2\,539, 2\,538, 2\,538 và 2\,538. Đối chiếu mã MD5 của ảnh trên metadata hiện có xác nhận hai cách chia dữ liệu của hai hướng tạo ra cùng năm fold.
+Trên tập dev, các mô hình được đánh giá bằng kiểm định chéo phân tầng 5 fold (5-fold stratified cross-validation, CV) với \texttt{StratifiedKFold}, \texttt{shuffle=True} và \texttt{random\_state=42}. Ở mỗi lượt, bốn fold được dùng để huấn luyện và fold còn lại dùng để xác thực. Số ảnh xác thực lần lượt là 2\,539, 2\,539, 2\,538, 2\,538 và 2\,538. Đối chiếu mã MD5 của ảnh xác nhận hai hướng dùng đúng cùng năm fold.
 
 Các bước chuẩn hóa bằng \texttt{StandardScaler} và giảm chiều bằng PCA (nếu sử dụng) được đặt trong \texttt{Pipeline} để chỉ học tham số biến đổi từ phần huấn luyện. Hướng truyền thống lựa chọn cấu hình dựa trên kết quả của năm fold; hướng học sâu sử dụng một tập xác thực phân tầng bên trong mỗi fold huấn luyện để lựa chọn siêu tham số cho các cấu hình được khảo sát tiếp. Riêng từ điển BoVW đã được học trước CV; giới hạn của bước này được phân tích ở Mục~\ref{sec:threats}.
 
-Dự đoán out-of-fold (OOF) là dự đoán của mỗi ảnh từ bộ phân loại không sử dụng ảnh đó trong phần huấn luyện của fold tương ứng. Các dự đoán OOF được gộp để phân tích kết quả theo từng lớp. Đối với SIFT-BoVW, việc học từ điển trước CV vẫn là một giới hạn của các dự đoán này.
+Dự đoán out-of-fold (OOF) là dự đoán của mỗi ảnh từ bộ phân loại không sử dụng ảnh đó trong phần huấn luyện của fold tương ứng. Các dự đoán OOF được gộp để phân tích kết quả theo từng lớp.
 
 \subsection{Các chỉ số đánh giá}
 Do lớp \texttt{clothes} chiếm khoảng một phần ba số ảnh, Accuracy có thể cao ngay cả khi mô hình dự đoán kém ở các lớp ít mẫu. Vì vậy, Macro-F1 được chọn làm chỉ số đánh giá chính (primary evaluation metric), với trọng số bằng nhau cho $K=12$ lớp. Gọi $TP_c$, $FP_c$ và $FN_c$ lần lượt là số dự đoán dương tính đúng, dương tính sai và âm tính sai đối với lớp $c$. Precision và Recall của lớp $c$ được tính như sau:
@@ -38,6 +22,10 @@ P_c=\frac{TP_c}{TP_c+FP_c},\qquad R_c=\frac{TP_c}{TP_c+FN_c}.
 
 Các chỉ số có mẫu số bằng 0 được quy ước bằng 0. Accuracy là tỷ lệ dự đoán đúng trên tổng số ảnh; Macro-Precision và Macro-Recall là trung bình cộng Precision và Recall của 12 lớp. Các chỉ số theo từng lớp và ma trận nhầm lẫn được sử dụng để phân tích lỗi phân loại.
 
-Kết quả CV được tổng hợp qua năm fold dưới dạng trung bình $\pm$ độ lệch chuẩn (SD). Gọi $m_i$ là giá trị chỉ số ở fold thứ $i$ và $\bar m=\frac{1}{5}\sum_{i=1}^{5}m_i$. Để giữ nhất quán với kết quả và biểu đồ đã lưu, hướng truyền thống sử dụng $\mathrm{SD}=\sqrt{\frac{1}{5}\sum_{i=1}^{5}(m_i-\bar m)^2}$ (\texttt{ddof=0}), còn hướng học sâu sử dụng $\mathrm{SD}=\sqrt{\frac{1}{4}\sum_{i=1}^{5}(m_i-\bar m)^2}$ (\texttt{ddof=1}). Do khác quy ước, không so sánh trực tiếp hai giá trị SD mà không quy đổi. SD chỉ mô tả mức biến động giữa các fold; các tập huấn luyện chồng lặp nên không thể xem năm fold là năm quan sát độc lập hoặc diễn giải SD như khoảng tin cậy. Macro-F1 trung bình qua năm fold cũng không nhất thiết bằng Macro-F1 tính trên toàn bộ dự đoán OOF gộp.
+Kết quả CV được tổng hợp qua năm fold dưới dạng trung bình $\pm$ độ lệch chuẩn (SD). Gọi $m_i$ là giá trị chỉ số ở fold thứ $i$ và $\bar m=\frac{1}{5}\sum_{i=1}^{5}m_i$; cả hai hướng đều dùng độ lệch chuẩn mẫu $\mathrm{SD}=\sqrt{\frac{1}{4}\sum_{i=1}^{5}(m_i-\bar m)^2}$ (\texttt{ddof=1}), nên SD của hai hướng so sánh trực tiếp được. SD chỉ mô tả mức biến động giữa các fold; các tập huấn luyện chồng lặp nên không thể xem năm fold là năm quan sát độc lập hoặc diễn giải SD như khoảng tin cậy. Macro-F1 trung bình qua năm fold cũng không nhất thiết bằng Macro-F1 tính trên toàn bộ dự đoán OOF gộp.
 
-Đối với thí nghiệm PCA, các đại lượng bổ sung gồm số chiều, tỷ lệ phương sai được giữ lại, dung lượng lưu trữ mỗi vector và thời gian huấn luyện hoặc dự đoán trên đặc trưng đã trích xuất (nếu có số liệu). Các phép đo thời gian không đại diện cho toàn bộ quy trình từ ảnh đầu vào đến nhãn dự đoán.
+Đối với thí nghiệm PCA, các đại lượng bổ sung gồm số chiều, tỷ lệ phương sai được giữ lại, dung lượng lưu trữ mỗi vector và thời gian huấn luyện hoặc dự đoán trên đặc trưng đã trích xuất. Các phép đo thời gian không đại diện cho toàn bộ quy trình từ ảnh đầu vào đến nhãn dự đoán.
+
+\subsection{Môi trường thực nghiệm}
+\label{subsec:env}
+Toàn bộ số liệu trong báo cáo được lấy từ một lần chạy lại liên tục notebook 01 đến 07 trên cùng một máy: CPU 20 luồng, 16 GB RAM, GPU NVIDIA GeForce RTX 4060 Laptop (8 GB), Ubuntu Linux; Python 3.12, scikit-learn 1.9, PyTorch 2.15 (CUDA), OpenCV 5.0. Mọi bước ngẫu nhiên dùng \texttt{seed=42}. Khi chạy trên máy khác (ví dụ GPU Apple \texttt{mps}), kết quả của LR và SVM gần như không đổi (sai khác dưới $0.0005$), nhưng Random Forest có thể lệch khoảng $\pm0.01$ Macro-F1 và thời gian chạy thay đổi theo phần cứng.

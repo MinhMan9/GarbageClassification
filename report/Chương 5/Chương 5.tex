@@ -7,7 +7,7 @@
 \chapter{Pipeline học sâu}
 \label{sec:deep}
 
-% Mở chương.
+Chương này trình bày hướng thứ hai: dùng ba mạng đã huấn luyện sẵn trên ImageNet làm bộ trích đặc trưng cố định (notebook 04) và huấn luyện các bộ phân loại trên vector thu được (notebook 06).
 
 \input{Chương 5/5.1 Giới thiệu tổng quan.tex}
 
@@ -25,4 +25,5 @@
 
 \input{Chương 5/5.8 Cấu hình cho đánh giá cuối.tex}
 
-% Kết chương.
+\section{Tổng kết chương}
+Đặc trưng học sâu cho Macro-F1 khoảng 0.94 ngay với bộ phân loại tuyến tính chưa tinh chỉnh, cao hơn cấu hình truyền thống tốt nhất khoảng 36 điểm phần trăm. Sau tinh chỉnh, ResNet50 + LinearSVC ($0.9452$) và ViT-B/16 + LR ($0.9443$) gần như ngang nhau nhưng mắc lỗi trên những ảnh khác nhau; ViT-B/16 + LR được chọn cho ứng dụng vì cho xác suất dự đoán. Chương~6 so sánh hai hướng và đánh giá trên final test.

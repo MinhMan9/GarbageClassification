@@ -6,15 +6,17 @@ Thí nghiệm giữ cố định ViT-B/16 + LR với $C=1$ và cùng năm fold, 
 \begin{table}[H]\centering\caption{So sánh PCA trên ViT-B/16 + LR ($C=1$), đánh giá bằng cùng năm fold.}\label{tab:deep-pca}
 \small\begin{tabularx}{\linewidth}{@{}Xccc@{}}\toprule
 Chỉ số & Gốc 768 & PCA 512 & PCA 256\\\midrule
-Macro-F1 (trung bình $\pm$ SD) & $0.9411\pm0.0033$ & $0.9388\pm0.0039$ & $0.9207\pm0.0030$\\
-Accuracy & 0.9593 & 0.9581 & 0.9459\\
+Macro-F1 (trung bình $\pm$ SD) & $0.9409\pm0.0029$ & $0.9393\pm0.0041$ & $0.9205\pm0.0025$\\
+Accuracy & 0.9593 & 0.9585 & 0.9457\\
 Phương sai giữ lại & 100\% & 95.83\% & 83.73\%\\
 Dung lượng vector (float32) & 3\,072 byte & 2\,048 byte & 1\,024 byte\\
-Huấn luyện (s/fold) & 0.20 & 0.66 & 0.45\\
-Dự đoán (s/fold) & 0.0029 & 0.0048 & 0.0038\\\bottomrule
+Huấn luyện (s/fold) & 0.23 & 1.11 & 0.48\\
+Dự đoán (s/fold) & 0.0035 & 0.0182 & 0.0061\\\bottomrule
 \end{tabularx}\end{table}
 
-PCA 512 giảm 33.3\% dung lượng mỗi vector nhưng Macro-F1 giảm khoảng 0.23 điểm phần trăm; PCA 256 giảm 66.7\% dung lượng và làm Macro-F1 giảm khoảng 2.04 điểm phần trăm. Với PCA 256, F1 OOF của \texttt{plastic}, \texttt{white-glass}, \texttt{metal} và \texttt{green-glass} giảm lần lượt 5.11, 4.62, 4.03 và 2.45 điểm phần trăm. Hình~\ref{fig:deep-pca-fold-class} cho thấy Recall cũng giảm không đồng đều: \texttt{metal} giảm 4.33 điểm phần trăm, \texttt{white-glass} giảm 3.78, \texttt{plastic} giảm 3.47, trong khi \texttt{clothes} chỉ giảm 0.19 điểm phần trăm. Do đó, giảm chiều có thể ảnh hưởng đáng kể hơn đến một số lớp so với mức giảm của chỉ số tổng hợp.
+\begin{sloppypar}
+PCA 512 giảm 33.3\% dung lượng mỗi vector nhưng Macro-F1 giảm khoảng 0.16 điểm phần trăm; PCA 256 giảm 66.7\% dung lượng và làm Macro-F1 giảm khoảng 2.04 điểm phần trăm. Với PCA 256, F1 OOF của \texttt{plastic}, \texttt{white-glass}, \texttt{metal} và \texttt{green-glass} giảm lần lượt 5.03, 4.46, 3.90 và 2.53 điểm phần trăm. Hình~\ref{fig:deep-pca-fold-class} cho thấy Recall cũng giảm không đồng đều: \texttt{white-glass} giảm 4.09 điểm phần trăm, \texttt{metal} giảm 3.89, \texttt{plastic} giảm 3.06, trong khi \texttt{clothes} chỉ giảm 0.21 điểm phần trăm. Do đó, giảm chiều có thể ảnh hưởng đáng kể hơn đến một số lớp so với mức giảm của chỉ số tổng hợp.
+\end{sloppypar}
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.97\linewidth]{Chương 5/pic/deep_cell29_out0.png}

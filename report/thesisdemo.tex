@@ -22,6 +22,8 @@
 \usepackage{subcaption}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 
 \usepackage{bkthesis}
 
@@ -62,6 +64,22 @@ Hoàng Thị Thạnh & 2413219 & \textit{\small thanh.hoangthi811@hcmut.edu.vn} 
 \frontmatter
 
 \tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Phân công công việc}
+\addcontentsline{toc}{chapter}{Phân công công việc}
+% TODO (nhóm): điền nội dung từng thành viên phụ trách và mức độ đóng góp.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}llXc@{}}\toprule
+Thành viên & MSSV & Công việc phụ trách & Đóng góp\\\midrule
+Nguyễn Minh Toàn & 2213533 & \textit{(điền: ví dụ EDA, notebook 01)} & \textit{..\%}\\
+Lê Minh Mẫn & 2312040 & \textit{(điền)} & \textit{..\%}\\
+Nguyễn Thành Trình & 2313640 & \textit{(điền)} & \textit{..\%}\\
+Phạm Lê Trường Kiên & 2411764 & \textit{(điền)} & \textit{..\%}\\
+Hoàng Thị Thạnh & 2413219 & \textit{(điền)} & \textit{..\%}\\\bottomrule
+\end{tabularx}
+\end{table}
 
 \mainmatter
 
@@ -76,6 +94,12 @@ Hoàng Thị Thạnh & 2413219 & \textit{\small thanh.hoangthi811@hcmut.edu.vn} 
 \input{Chương 5/Chương 5.tex}
 \input{Chương 6/Chương 6.tex}
 \input{Chương 7/Chương 7.tex}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibliographystyle{plain}
+\bibliography{refs}
 
 
 \end{document}
