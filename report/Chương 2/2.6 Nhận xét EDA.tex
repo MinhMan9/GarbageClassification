@@ -1,0 +1,12 @@
+\section{Nhận xét rút ra từ giai đoạn EDA}
+\begin{table}[H]\centering\small
+\caption{Phát hiện chính và hướng xử lý.}\label{tab:eda_summary}
+\begin{tabularx}{\linewidth}{@{}XX@{}}\toprule
+Phát hiện & Hướng xử lý\\\midrule
+113 ảnh \texttt{RGBA}, \texttt{P} không ở chế độ \texttt{RGB} & Chuyển toàn bộ ảnh về \texttt{RGB} khi đọc\\
+4 ảnh trùng thuộc 2 nhóm khác nhãn & Loại cả 4 ảnh\\
+Mất cân bằng lớp (tỷ lệ 8.54) & Chia phân tầng, đặt trọng số lớp khi huấn luyện, đánh giá bằng macro-F1 và confusion matrix\\
+Kích thước ảnh gắn với lớp & Đưa về $224\times224$ bằng cách cắt, không kéo giãn hoặc đệm viền\\
+70 ảnh được sửa nhãn & Dùng bản \textit{enhanced}, không trộn với bản \textit{corrected}\\\bottomrule
+\end{tabularx}
+\end{table}

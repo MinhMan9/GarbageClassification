@@ -1,0 +1,24 @@
+\section{Các bộ phân loại}
+\subsection{Dummy Classifier}
+Dummy Classifier không dùng đặc trưng ảnh, làm mốc sàn để so sánh. Có hai chiến lược được dùng:
+\begin{itemize}
+    \item \texttt{most\_frequent}: luôn dự đoán lớp nhiều ảnh nhất.
+    \item \texttt{stratified}: đoán ngẫu nhiên theo tỷ lệ các lớp.
+\end{itemize}
+
+\subsection{Logistic Regression}
+Với mỗi lớp $c$, mô hình tính điểm tuyến tính $z_c = w_c^\top x + b_c$ rồi đổi thành xác suất bằng softmax:
+\[
+P(y=c \mid x) = \frac{e^{z_c}}{\sum_j e^{z_j}}.
+\]
+Trọng số được học bằng cách cực tiểu cross-entropy cộng thành phần điều chuẩn L2 $\frac{1}{2C}\lVert W\rVert^2$. $C$ càng nhỏ thì mô hình càng đơn giản và ít overfitting.
+
+\subsection{Support Vector Machine (SVM)}
+SVM tìm siêu phẳng phân tách có lề lớn nhất; tham số $C$ cân bằng giữa lề rộng và số điểm phân loại sai. SVM tuyến tính đặt siêu phẳng trong không gian gốc (\texttt{LinearSVC}, hoặc \texttt{SGDClassifier} với hàm mất mát hinge khi số chiều lớn). SVM kernel RBF dùng
+\[
+K(x, x') = \exp\left(-\gamma\lVert x-x'\rVert^2\right),
+\]
+cho phép ranh giới quyết định phi tuyến. Với 12 lớp, \texttt{SVC} huấn luyện một bộ phân loại cho mỗi cặp lớp (66 bộ).
+
+\subsection{Random Forest}
+Random Forest gồm nhiều cây quyết định. Mỗi cây học trên một mẫu bootstrap của tập train và tại mỗi nút chỉ xét một tập con ngẫu nhiên các chiều. Dự đoán cuối cùng là kết quả bỏ phiếu của các cây. Cây càng sâu càng khớp tập train và càng dễ overfitting.

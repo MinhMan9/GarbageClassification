@@ -1,0 +1,38 @@
+\section{Phân tích lỗi phân loại dựa trên dự đoán OOF}
+\label{subsec:deepoof}
+Dự đoán OOF của ViT-B/16 + LR và ResNet50 + LinearSVC sau điều chỉnh siêu tham số được ghép theo MD5 và mã fold. Trong các ma trận nhầm lẫn, hàng là nhãn thật, cột là nhãn dự đoán và màu biểu diễn tỷ lệ theo từng hàng. Các ô không có chú thích tương ứng với số ảnh bằng 0.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Chương 5/pic/deep_cell22_out0_panel1.png}
+\caption{LR + ViT-B/16.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.54\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Chương 5/pic/deep_cell22_out0_panel2.png}
+\caption{LinearSVC + ResNet50.}
+\end{subfigure}
+\caption{Ma trận nhầm lẫn OOF của hai cấu hình sau điều chỉnh siêu tham số.}
+\label{fig:deep-cm}
+\end{figure}
+
+Hình~\ref{fig:deep-f1-classes} so sánh F1 OOF của sáu lớp có F1 trung bình thấp nhất giữa hai cấu hình. Khi chuyển từ ViT-B/16 + LR sang ResNet50 + LinearSVC, F1 của \texttt{plastic} tăng từ $0.8575$ lên $0.8756$, chủ yếu đi kèm mức tăng Precision (3.86 điểm phần trăm), trong khi Recall gần như không đổi (giảm 0.13 điểm phần trăm). Với \texttt{white-glass}, F1 tăng từ $0.8861$ lên $0.8962$; Recall giảm nhẹ 0.47 điểm phần trăm, nhưng số ảnh thuộc lớp khác bị dự đoán thành \texttt{white-glass} giảm từ 74 xuống 56. Đối với \texttt{metal}, F1 gần như không đổi dù Precision giảm 2.42 và Recall tăng 2.54 điểm phần trăm. Ngoài sáu lớp trong hình, F1 của \texttt{green-glass} giảm 2.39 điểm phần trăm và Recall giảm 3.51 điểm phần trăm. Như vậy, cấu hình đạt Macro-F1 cao hơn không nhất thiết cải thiện kết quả trên mọi lớp; sự khác biệt phản ánh cả đặc trưng lẫn bộ phân loại.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{Chương 5/pic/deep_cell23_out0.png}
+\caption{So sánh F1 OOF của sáu lớp có F1 trung bình thấp nhất giữa LR + ViT-B/16 và LinearSVC + ResNet50.}\label{fig:deep-f1-classes}
+\end{figure}
+
+\begin{table}[H]\centering\caption{Đối chiếu dự đoán của hai cấu hình học sâu trên cùng 12\,692 ảnh thuộc \textit{development}.}\label{tab:paired}
+\small\begin{tabular}{@{}lr@{}}\toprule
+Tình huống & Số ảnh\\\midrule
+Cả LR và SVC đều đúng & 11\,916\\
+LR sai, SVC đúng & 291\\
+LR đúng, SVC sai & 286\\
+Cả LR và SVC đều sai & 199\\\midrule
+\textbf{Tổng} & \textbf{12\,692}\\\bottomrule
+\end{tabular}\end{table}
+
+ResNet50 + LinearSVC dự đoán đúng 291 ảnh mà ViT-B/16 + LR dự đoán sai, nhưng dự đoán sai 286 ảnh mà cấu hình LR dự đoán đúng. Tổng số lỗi OOF giảm từ 490 xuống 485 ảnh, tức chỉ giảm 5 ảnh. Với cặp \texttt{plastic} và \texttt{white-glass}, cấu hình LR nhầm 49 ảnh theo hướng plastic$\to$white-glass và 42 ảnh theo hướng ngược lại. Trong 91 lỗi này, cấu hình LinearSVC dự đoán đúng 55 ảnh, tiếp tục nhầm trong cùng cặp ở 28 ảnh và dự đoán sang lớp khác ở 8 ảnh. Đồng thời, LinearSVC phát sinh 38 lỗi mới thuộc cặp này từ những ảnh mà LR không nhầm theo cặp đó. Tổng số lỗi giữa hai lớp vì vậy giảm từ 91 xuống 66; kết quả cho thấy các cấu hình có Macro-F1 gần nhau vẫn mắc lỗi trên những tập ảnh khác nhau.

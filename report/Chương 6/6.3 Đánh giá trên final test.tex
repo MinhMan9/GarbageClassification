@@ -1,0 +1,41 @@
+\section{Đánh giá trên final test}
+\subsection{Thiết lập đánh giá}
+Mỗi đặc trưng lấy một cấu hình, huấn luyện trên toàn bộ 12\,692 ảnh development và đánh giá trên 3\,174 ảnh final test. Cấu hình không được chỉnh theo kết quả test. EfficientNet-B0 + LR giữ $C=1$, chưa được điều chỉnh siêu tham số như hai cấu hình học sâu còn lại.
+
+\begin{table}[H]\centering\small
+\caption{Cấu hình đánh giá trên final test.}\label{tab:final_config}
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+Mã & Đặc trưng & Tiền xử lý và bộ phân loại\\\midrule
+A & SIFT-BoVW & Chuẩn hóa, PCA 256, SVM RBF ($C=5$)\\
+B & HOG & Chuẩn hóa, PCA 128, SVM RBF ($C=10$)\\
+C & ResNet-50 & Chuẩn hóa, LinearSVC ($C=0.003$)\\
+D & ViT-B/16 & Chuẩn hóa, Logistic Regression ($C=0.1$)\\
+E & EfficientNet-B0 & Chuẩn hóa, Logistic Regression ($C=1$)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Kết quả}
+\begin{table}[H]\centering\small
+\caption{Kết quả trên final test (3\,174 ảnh).}\label{tab:final}
+\begin{tabular}{lccccc}\toprule
+Cấu hình & Macro-F1 CV & Macro-F1 test & Accuracy & Macro-P & Macro-R\\\midrule
+C: ResNet-50 & 0.9451 & \textbf{0.9557} & 0.9682 & 0.9556 & 0.9558\\
+D: ViT-B/16 & 0.9440 & 0.9477 & 0.9631 & 0.9466 & 0.9490\\
+E: EfficientNet-B0 & 0.9401 & 0.9418 & 0.9590 & 0.9423 & 0.9416\\
+A: SIFT-BoVW & 0.5764 & 0.6092 & 0.7060 & 0.6229 & 0.6019\\
+B: HOG & 0.5499 & 0.5790 & 0.6903 & 0.5966 & 0.5705\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth,height=0.42\textheight,keepaspectratio]{Chương 6/pic/final_test.png}
+\caption{Macro-F1 trên final test của năm cấu hình.}\label{fig:final_test}
+\end{figure}
+
+Nhận xét:
+\begin{itemize}
+    \item Cấu hình học sâu thấp nhất (EfficientNet-B0, 0.9418) vẫn cao hơn cấu hình truyền thống tốt nhất (SIFT-BoVW, 0.6092) khoảng 33 điểm phần trăm.
+    \item Trong nhóm học sâu, ResNet-50 cao nhất; chênh lệch giữa ba mạng tối đa khoảng 1.4 điểm phần trăm và chưa được kiểm định ý nghĩa thống kê.
+    \item Trong nhóm truyền thống, SIFT-BoVW cao hơn HOG khoảng 3 điểm phần trăm.
+    \item Macro-F1 test của cả năm cấu hình đều cao hơn kết quả cross-validation và thứ tự giữa các cấu hình không đổi.
+\end{itemize}

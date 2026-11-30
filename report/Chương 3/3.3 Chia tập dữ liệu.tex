@@ -1,0 +1,34 @@
+\section{Chia tập dữ liệu}
+Dữ liệu được chia thành tập development (80\%) và final test (20\%). Tập development được chia tiếp thành train và validation (20\% của development). Các lần chia đều phân tầng theo lớp.
+
+\begin{table}[H]\centering\small
+\caption{Số ảnh của từng tập.}\label{tab:split_size}
+\begin{tabular}{lr}\toprule
+Tập & Số ảnh\\\midrule
+Train & 10\,153\\
+Validation & 2\,539\\
+Final test & 3\,174\\
+Tổng & 15\,866\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Phân bố lớp (\%) ở ba tập.}\label{tab:split_dist}
+\begin{tabular}{lrrr}\toprule
+Lớp & Train & Validation & Test\\\midrule
+\texttt{clothes} & 33.31 & 33.32 & 33.33\\
+\texttt{shoes} & 12.65 & 12.64 & 12.63\\
+\texttt{paper} & 6.98 & 6.97 & 6.99\\
+\texttt{biological} & 6.52 & 6.54 & 6.52\\
+\texttt{battery} & 6.17 & 6.18 & 6.18\\
+\texttt{cardboard} & 5.90 & 5.91 & 5.89\\
+\texttt{plastic} & 5.67 & 5.67 & 5.67\\
+\texttt{metal} & 5.27 & 5.28 & 5.26\\
+\texttt{white-glass} & 5.00 & 5.00 & 5.01\\
+\texttt{trash} & 4.58 & 4.57 & 4.57\\
+\texttt{green-glass} & 4.05 & 4.02 & 4.03\\
+\texttt{brown-glass} & 3.90 & 3.90 & 3.91\\
+\bottomrule\end{tabular}
+\end{table}
+
+Phân bố lớp ở ba tập gần như giống nhau và không có ảnh trùng giữa các tập. Năm kích thước ảnh phổ biến nhất cũng phân bố tương tự, ví dụ $400\times533$ chiếm 16.22\%, 16.31\% và 16.73\% ở ba tập.

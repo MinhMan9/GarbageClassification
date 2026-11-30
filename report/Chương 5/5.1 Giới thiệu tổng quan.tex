@@ -1,0 +1,14 @@
+\section{Giới thiệu tổng quan}
+Đặc trưng học sâu được lấy từ các mạng đã huấn luyện sẵn trên ImageNet. Mạng được giữ nguyên trọng số, chỉ bỏ lớp phân loại cuối và lấy vector ở lớp ngay trước đó (transfer learning dạng trích đặc trưng cố định).
+
+\begin{table}[H]\centering\small
+\caption{Ba mạng trích đặc trưng (trọng số \texttt{IMAGENET1K\_V1} của torchvision).}\label{tab:backbones}
+\begin{tabular}{llrr}\toprule
+Mạng & Vị trí lấy đặc trưng & Số chiều & Top-1 ImageNet\\\midrule
+ResNet-50 & Global average pooling & 2\,048 & 76.1\%\\
+EfficientNet-B0 & Global average pooling & 1\,280 & 77.7\%\\
+ViT-B/16 & Token \texttt{[CLS]} sau LayerNorm cuối & 768 & 81.1\%\\
+\bottomrule\end{tabular}
+\end{table}
+
+Ba bộ trọng số được huấn luyện bằng các công thức khác nhau, nên so sánh giữa ba mạng là so sánh cả kiến trúc lẫn cách huấn luyện, không riêng kiến trúc.

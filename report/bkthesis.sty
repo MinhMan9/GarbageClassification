@@ -1,0 +1,163 @@
+% this package is designed by: thanhhungqb@gmail.com
+% more infor mation and update: 
+%   https://github.com/thanhhungqb/thesis-template
+%
+% this package also use code from: 
+%	http://tex.stackexchange.com/questions/51483/how-to-write-abstract-and-acknowledgement-in-book-format
+% thank for Fredrik M. Kirkemo to gave a useful code
+
+\ProvidesPackage{bkthesis}
+
+\RequirePackage{graphicx}
+\RequirePackage{vietnam}
+\RequirePackage{geometry}
+\RequirePackage{array}
+
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{indentfirst}
+
+% \usepackage{geometry}
+\def\thesislayout{	% A4: 210 × 297
+	\geometry{
+		a4paper,
+		total={160mm,247mm},  % fix over page
+		left=30mm,
+		top=20mm,
+	}
+}
+
+\newcommand{\@sdeptname}{KHOA KHOA HỌC \& KỸ THUẬT MÁY TÍNH}
+\newcommand{\csdeptname}[1]{\renewcommand{\@sdeptname}{#1}}
+
+\newcommand{\@tname}{TÊN ĐỀ TÀI LUẬN VĂN TỐT NGHIỆP}
+\newcommand{\ctname}[1]{\renewcommand{\@tname}{#1}}
+
+\newcommand{\@stuname}{SVTH 1: Nguyễn Văn An (5...)\\SVTH 2: Phạm Bình Minh (...)}
+\newcommand{\cstuname}[1]{\renewcommand{\@stuname}{#1}}
+
+\newcommand{\@memberrows}{1 & Nguyễn Văn An & 1234567 \\\hline}
+\newcommand{\csmembers}[1]{\renewcommand{\@memberrows}{#1}}
+
+\newcommand{\@sCouncil}{Khoa học máy tính 1}
+\newcommand{\csCouncil}[1]{\renewcommand{\@sCouncil}{#1}}
+
+\newcommand{\@sReviewer}{TS. A}
+\newcommand{\csReviewer}[1]{\renewcommand{\@sReviewer}{#1}}
+	
+\newcommand{\@sSupervise}{TS. Nguyễn Văn A}
+\newcommand{\csSupervise}[1]{\renewcommand{\@sSupervise}{#1}}
+
+\newcommand{\@sClass}{}
+\newcommand{\csClass}[1]{\renewcommand{\@sClass}{#1}}
+
+\newcommand{\@sGroup}{}
+\newcommand{\csGroup}[1]{\renewcommand{\@sGroup}{#1}}
+
+\newcommand{\@ttime}{\today}
+\newcommand{\cttime}[1]{\renewcommand{\@ttime}{#1}}
+
+\newcommand{\@rname}{LUẬN VĂN TỐT NGHIỆP ĐẠI HỌC} % report name, luận văn, thực tập...
+\newcommand{\crname}[1]{\renewcommand{\@rname}{#1}}
+
+\newsavebox\thesmashminipage
+\newenvironment{smashminipage}
+  {\begin{lrbox}{\thesmashminipage}\begin{minipage}[t]{0.95\textwidth}}
+  {\end{minipage}\end{lrbox}\smash{\usebox{\thesmashminipage}}\clearpage}
+
+\def\coverpage{
+
+\pagestyle{empty}
+
+\begin{smashminipage}
+\begin{tikzpicture}[remember picture, overlay]
+\draw [line width=1pt]
+    ($ (current page.north west) + (3.0cm,-2.0cm) $)
+    rectangle
+    ($ (current page.south east) + (-1.5cm,1.5cm) $);
+\draw [line width=2.2pt]
+    ($ (current page.north west) + (3.15cm,-2.15cm) $)
+    rectangle
+    ($ (current page.south east) + (-1.65cm,1.65cm) $);
+\end{tikzpicture}
+
+\begin{center}
+{\fontsize{14}{16}\selectfont
+ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+\@sdeptname
+}\\[-1pt]
+\textbf{--------------------  *  ---------------------}\\[1.3cm]
+\includegraphics[scale=0.38]{LogoBK.jpg}\\[1.1cm]
+{\fontsize{15}{18}\selectfont \parbox[c]{13cm}{\centering \@rname}}\\[1.5cm]
+{\fontsize{18}{22}\selectfont \textbf{\parbox[c]{13.5cm}{\centering \@title}}}\\[1.9cm]
+\end{center}
+
+\begin{center}
+{\fontsize{13}{16}\selectfont
+\begin{tabular}{>{\bfseries}r@{\hspace{0.8em}}l}
+Giáo viên hướng dẫn: & \@sSupervise \\
+Lớp: & \@sClass \\
+Nhóm: & \@sGroup \\
+\end{tabular}
+}\\[0.9cm]
+
+{\fontsize{13}{16}\selectfont\bfseries Sinh viên thực hiện}\\[0.35cm]
+{\fontsize{11.8}{14}\selectfont
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Họ và tên}} & \multicolumn{1}{c|}{\textbf{MSSV}} & \multicolumn{1}{c|}{\textbf{Ghi chú}} \\\hline
+\@memberrows
+\hline
+\end{tabular}
+}
+\end{center}
+
+\vfill
+\begin{center}
+ {\fontsize{14}{16}\selectfont TP. HỒ CHÍ MINH, \@ttime }\\
+\end{center}
+
+\end{smashminipage}
+}
+
+\def\makeprintversion{}
+
+%% Remember to load babel before loading this package or define the command \abstractname!
+\makeatletter
+\newenvironment{abstract}{
+  \titlepage
+  \null\vfil
+  \@beginparpenalty\@lowpenalty
+  \begin{center}
+	\bfseries Tóm tắt nội dung
+	\@endparpenalty\@M
+  \end{center}}
+ {\par\vfil\null\endtitlepage}
+\makeatother
+
+\makeatletter
+\newenvironment{acknowledgments}{
+	\titlepage \null\vfil
+	\small
+	\begin{center}
+	  {\bfseries Lời cảm ơn / Lời ngỏ\vspace{-.5em}\vspace{\z@}}
+	\end{center}
+	\quotation
+  }{}
+\makeatother
+
+% Declaration
+\makeatletter
+\newenvironment{declaration}{
+	\small
+	\begin{center}
+	  {\bfseries Lời cam đoan\vspace{-.5em}\vspace{\z@}}
+	\end{center}
+	\quotation
+  }{}
+\makeatother	  
+
+% \renewcommand\lstlistingname{Algorithm}
+% \renewcommand\lstlistlistingname{Algorithms}

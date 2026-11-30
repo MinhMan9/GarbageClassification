@@ -1,0 +1,38 @@
+\section{Ứng dụng}
+Ứng dụng minh họa được xây dựng bằng Streamlit và chạy trên máy cá nhân. Người dùng tải ảnh lên hoặc chụp bằng webcam; ứng dụng trích đặc trưng bằng ViT-B/16, dự đoán bằng Logistic Regression rồi gợi ý nhóm phân loại rác. Cấu hình này được chọn vì Logistic Regression cho ra xác suất để hiển thị độ tin cậy, trong khi LinearSVC không có sẵn. Ảnh được xử lý giống lúc trích đặc trưng huấn luyện, nên vật cần nằm ở giữa khung hình.
+
+\begin{table}[H]\centering\small
+\caption{Quy tắc ánh xạ 12 lớp sang nhóm phân loại trong ứng dụng.}\label{tab:mapping}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Nhóm & Lớp\\\midrule
+Chất thải có khả năng tái sử dụng, tái chế & \texttt{paper}, \texttt{cardboard}, \texttt{plastic}, \texttt{metal}, \texttt{brown-glass}, \texttt{green-glass}, \texttt{white-glass}, \texttt{clothes}, \texttt{shoes}\\
+Chất thải thực phẩm & \texttt{biological}\\
+Chất thải rắn sinh hoạt khác & \texttt{trash}\\
+Chất thải nguy hại, cần thu gom riêng & \texttt{battery}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Ba nhóm đầu theo Điều 75 Luật Bảo vệ môi trường; nhóm cuối được tách riêng cho pin. Giao diện hiển thị nhóm phân loại, tên loại rác, độ tin cậy, ba lớp có xác suất cao nhất và danh sách 12 lớp. Khi độ tin cậy dưới 60\%, ứng dụng báo không chắc chắn thay vì khẳng định nhóm. Kết quả chỉ mang tính gợi ý.
+
+Hình~\ref{fig:app_home} đến Hình~\ref{fig:app_result} minh họa giao diện của ứng dụng.
+
+\begin{figure}[H]\centering
+\IfFileExists{Chương 7/pic/app_home.png}
+    {\includegraphics[width=0.85\linewidth,height=0.38\textheight,keepaspectratio]{Chương 7/pic/app_home.png}}
+    {\fbox{\parbox[c][5.5cm][c]{0.85\linewidth}{\centering Chèn ảnh: \texttt{app\_home.png}}}}
+\caption{Màn hình ban đầu của ứng dụng.}\label{fig:app_home}
+\end{figure}
+
+\begin{figure}[H]\centering
+\IfFileExists{Chương 7/pic/app_input.png}
+    {\includegraphics[width=0.85\linewidth,height=0.38\textheight,keepaspectratio]{Chương 7/pic/app_input.png}}
+    {\fbox{\parbox[c][5.5cm][c]{0.85\linewidth}{\centering Chèn ảnh: \texttt{app\_input.png}}}}
+\caption{Đưa ảnh vào bằng cách tải tệp hoặc chụp bằng webcam.}\label{fig:app_input}
+\end{figure}
+
+\begin{figure}[H]\centering
+\IfFileExists{Chương 7/pic/app_result.png}
+    {\includegraphics[width=0.85\linewidth,height=0.38\textheight,keepaspectratio]{Chương 7/pic/app_result.png}}
+    {\fbox{\parbox[c][5.5cm][c]{0.85\linewidth}{\centering Chèn ảnh: \texttt{app\_result.png}}}}
+\caption{Kết quả dự đoán và nhóm phân loại được gợi ý.}\label{fig:app_result}
+\end{figure}

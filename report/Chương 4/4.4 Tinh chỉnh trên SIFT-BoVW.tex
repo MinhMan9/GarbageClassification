@@ -1,0 +1,40 @@
+\section{Ảnh hưởng của điều chỉnh siêu tham số trên SIFT-BoVW}
+\label{subsec:sift}
+\subsection{Logistic Regression và tham số $C$}
+LR đa lớp được huấn luyện trên histogram BoVW 500 chiều. Với regularization L2, $C$ nhỏ tương ứng mức phạt lớn hơn đối với hệ số mô hình. Thí nghiệm so sánh Macro-F1 huấn luyện và xác thực tại các giá trị:
+\[C\in\{0.001,0.002,0.005,0.01,0.05,0.1,1,10\}.\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.89\linewidth]{Chương 4/pic/trad_cell07_out2.png}
+    \caption{Macro-F1 trên \textit{train} và \textit{validation} của Logistic Regression theo giá trị $C$ trên SIFT-BoVW.}
+    \label{fig:sift-lr}
+\end{figure}
+
+Từ Hình~\ref{fig:sift-lr}, khi giảm $C$ từ $10$ xuống $0.005$, Macro-F1 huấn luyện giảm từ $0.7107$ xuống $0.6445$ nhưng Macro-F1 xác thực tăng từ $0.4544$ lên $0.5111\pm0.0053$. Giảm tiếp xuống $C=0.002$ và $C=0.001$ làm Macro-F1 xác thực giảm còn $0.5078$ và $0.5016$. Trong lưới khảo sát, $C=0.005$ cho kết quả xác thực cao nhất; kết quả này minh họa vai trò của regularization trong việc hạn chế quá khớp.
+
+\subsection{LinearSVC và SVM RBF}
+Cùng trên SIFT-BoVW, LinearSVC đạt $0.5047\pm0.0072$ tại $C=0.005$. Với SVM sử dụng hàm nhân RBF, Macro-F1 đạt $0.5715\pm0.0108$ ở $C=5$, $\gamma=\texttt{scale}$. Đường biểu diễn dưới đây cho phép theo dõi kết quả huấn luyện và xác thực khi thay đổi $C$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.89\linewidth]{Chương 4/pic/trad_cell08_out2.png}
+    \caption{Macro-F1 của SVM RBF theo $C$ trên SIFT-BoVW}
+    \label{fig:sift-rbf}
+\end{figure}
+
+Hình~\ref{fig:sift-rbf} cho thấy khi tăng $C$ từ $0.5$ lên $5$, Macro-F1 huấn luyện tăng từ $0.7829$ lên $0.9853$, trong khi Macro-F1 xác thực tăng từ $0.5410$ lên $0.5715$. Từ $C=1$ đến $C=5$, mức cải thiện trên tập xác thực chỉ còn 0.62 điểm phần trăm, đồng thời khoảng cách giữa huấn luyện và xác thực tiếp tục tăng. Trong lưới $C\in\{0.5,1,5,10,20\}$, $C=5$ đạt Macro-F1 xác thực trung bình cao nhất; tại $C=10$ và $C=20$ chỉ số này giảm nhẹ còn $0.5711$ và $0.5705$.
+
+\subsection{Random Forest và đối chiếu các bộ phân loại}
+Với Random Forest, nghiên cứu khảo sát \texttt{n\_estimators}, \texttt{max\_depth}, \texttt{max\_features} và \texttt{class\_weight}. Cấu hình \texttt{n\_estimators=200}, \texttt{max\_depth=15} đạt Macro-F1 $0.4932\pm0.0121$. Khi không giới hạn độ sâu cây, Macro-F1 huấn luyện gần $1.0000$, trong khi Macro-F1 xác thực chỉ khoảng $0.4776$. Đây là dấu hiệu quá khớp khi tăng khả năng khớp dữ liệu của từng cây quyết định trong cấu hình đã thử.
+
+\begin{table}[H]\centering\caption{Cấu hình đạt Macro-F1 cao nhất của từng bộ phân loại trên SIFT-BoVW.}\label{tab:siftbest}
+\small\begin{tabularx}{\linewidth}{@{}lXcc@{}}\toprule
+Bộ phân loại & Siêu tham số được chọn & Macro-F1 & Accuracy\\\midrule
+LR & $C=0.005$, balanced & $0.5111\pm0.0053$ & 0.6086\\
+LinearSVC & $C=0.005$, balanced & $0.5047\pm0.0072$ & 0.6198\\
+SVM RBF & $C=5$, $\gamma=\texttt{scale}$, balanced & \textbf{$0.5715\pm0.0108$} & 0.6772\\
+RF & 200 cây, \texttt{max\_depth=15}, \texttt{max\_features=sqrt}, \texttt{balanced\_subsample} & $0.4932\pm0.0121$ & 0.5972\\\bottomrule
+\end{tabularx}\end{table}
+
+Trên cùng đặc trưng SIFT-BoVW, SVM RBF đạt Macro-F1 cao hơn LR 6.04 điểm phần trăm và cao hơn LinearSVC 6.68 điểm phần trăm trong phạm vi các cấu hình đã khảo sát.

@@ -1,0 +1,14 @@
+\section{Ưu và nhược điểm của từng hướng tiếp cận}
+\begin{table}[H]\centering\small
+\caption{So sánh hai hướng tiếp cận.}\label{tab:pros_cons}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+ & Đặc trưng thủ công & Đặc trưng học sâu\\\midrule
+Ưu điểm & Cách tính rõ ràng, dễ giải thích; không cần mạng huấn luyện trước & Macro-F1 cao; bộ phân loại tuyến tính đã cho kết quả tốt; số chiều vừa phải (768 đến 2\,048)\\
+Nhược điểm & Macro-F1 thấp; HOG và SIFT không có thông tin màu; HOG có số chiều lớn & Phụ thuộc trọng số huấn luyện trước; phải chạy mạng khi dự đoán; khó giải thích đặc trưng\\\midrule
+Macro-F1 trên final test & 0.5790 đến 0.6092 & 0.9418 đến 0.9557\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Chi phí tính toán.} Trích HOG trên 15\,866 ảnh mất 9.4 giây, SIFT-BoVW mất 304.4 giây. Trích đặc trưng học sâu bằng GPU mất từ 301.9 đến 1\,032.2 giây. Với đặc trưng thủ công, SVM RBF cho kết quả tốt nhất nhưng huấn luyện chậm hơn Logistic Regression. Các thời gian này được đo trong điều kiện chưa đồng nhất nên chỉ mang tính tham khảo.
+
+Trong phạm vi đề tài, đặc trưng học sâu phù hợp hơn cho bài toán này.

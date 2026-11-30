@@ -1,0 +1,11 @@
+\section{Thảo luận về độ tin cậy và giới hạn đánh giá}
+\label{sec:threats}
+\subsection{Rò rỉ dữ liệu và tính độc lập của đánh giá}
+Ở cả hai hướng, các tham số chuẩn hóa và PCA (nếu có) được ước lượng từ phần huấn luyện của từng fold. Tuy nhiên, từ điển SIFT-BoVW được học bằng \texttt{MiniBatchKMeans} trên tập train ban đầu rồi dùng để mã hóa toàn bộ dữ liệu, trước khi thực hiện CV trên dev (train và validation). Do đó, một số ảnh xác thực trong từng fold đã tham gia vào tập dữ liệu dùng để học từ điển. Dù quá trình học từ điển không sử dụng nhãn, thông tin từ ảnh xác thực vẫn có thể ảnh hưởng đến biểu diễn đặc trưng. Đây là rò rỉ dữ liệu ở bước học từ điển trong quy trình CV; việc đặt \texttt{StandardScaler} và PCA trong pipeline không khắc phục được vấn đề này.
+
+Mức ảnh hưởng đến Macro-F1 chưa được định lượng. Để đánh giá chặt chẽ hơn, cần học lại từ điển BoVW chỉ từ ảnh thuộc phần huấn luyện của mỗi fold rồi mã hóa phần xác thực bằng từ điển đó. Các kết quả cross-validation vì vậy chỉ được sử dụng để khảo sát trên dev. Từ điển không được học từ final test; tập kiểm tra cuối cùng chỉ được sử dụng sau khi các cấu hình đã được chốt.
+
+\subsection{Thiên lệch lựa chọn mô hình và khác biệt trong quy trình đánh giá}
+Hướng truyền thống thử nhiều $C$, $\alpha$, độ sâu cây, loại hàm nhân và số chiều PCA rồi dùng chính năm fold để chọn mô hình có điểm trung bình cao nhất. Cách lựa chọn này có thể gây thiên lệch do chọn mô hình (selection bias): kết quả của cấu hình được chọn trên chính các fold đó không phải ước lượng độc lập cho toàn bộ quy trình lựa chọn. Hướng học sâu dùng tập xác thực bên trong từng fold ngoài để chọn siêu tham số, nhưng ba cặp đặc trưng - bộ phân loại được khảo sát tiếp cũng được chọn dựa trên kết quả CV ở cùng \textit{development}. Vì vậy kết quả cross-validation của cả hai hướng chỉ nên được hiểu ở mức khảo sát trên \textit{development}.
+
+Hai hướng còn khác nhau về trọng số lớp, kích thước ảnh đầu vào, kiến trúc trích xuất và biến thể bộ phân loại. LR và SVM truyền thống dùng trọng số lớp cân bằng, RF truyền thống dùng \texttt{balanced\_subsample}, còn các bộ phân loại học sâu không dùng trọng số lớp. Do đó, chênh lệch quan sát được phản ánh hiệu năng của các cấu hình đã khảo sát, chưa xác định riêng ảnh hưởng của phương pháp trích xuất đặc trưng.

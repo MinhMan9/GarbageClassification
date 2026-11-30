@@ -1,0 +1,20 @@
+\section{Tiền xử lý cho học sâu}
+Ảnh được chuyển về \texttt{RGB}, đưa cạnh ngắn về 256 pixel, cắt giữa $224\times224$ và chuẩn hóa theo trung bình, độ lệch chuẩn của ImageNet.
+
+\begin{itemize}
+    \item \textbf{Đóng băng mạng:} mạng ở chế độ \texttt{eval} và \texttt{inference\_mode}, không cập nhật trọng số.
+    \item \textbf{Không rò rỉ dữ liệu:} mỗi ảnh được biến đổi độc lập bằng một hàm cố định, không có bước nào học từ dữ liệu của đề tài.
+    \item \textbf{Cache ảnh:} ảnh được đọc và đổi kích thước một lần, lưu thành mảng \texttt{uint8}; cả ba mạng đọc theo batch 64 ảnh.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Trích đặc trưng trên 15\,866 ảnh (GPU \texttt{mps}).}\label{tab:extract_time}
+\begin{tabular}{lrrr}\toprule
+Mạng & Số chiều & Dung lượng (MB) & Thời gian (s)\\\midrule
+ResNet-50 & 2\,048 & 130.0 & 301.9\\
+EfficientNet-B0 & 1\,280 & 81.2 & 378.3\\
+ViT-B/16 & 768 & 48.7 & 1\,032.2\\
+\bottomrule\end{tabular}
+\end{table}
+
+Vector được lưu dạng thô (\texttt{float32}), không có vector nào toàn 0.

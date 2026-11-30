@@ -1,0 +1,11 @@
+\section{Tổng quan bộ dữ liệu}
+Bộ dữ liệu Garbage Classification được tải từ Kaggle \cite{hamelin_garbage_dataset}, gồm 12 lớp:
+\begin{sloppypar}\noindent \texttt{battery}, \texttt{biological}, \texttt{brown-glass}, \texttt{cardboard}, \texttt{clothes}, \texttt{green-glass}, \texttt{metal}, \texttt{paper}, \texttt{plastic}, \texttt{shoes}, \texttt{trash} và \texttt{white-glass}.\end{sloppypar}
+Nhãn của mỗi ảnh được lấy theo tên thư mục chứa ảnh.
+
+Bộ dữ liệu có hai phiên bản: \textit{corrected} (15\,467 ảnh, đã sửa nhãn) và \textit{enhanced} (15\,870 ảnh, gồm bản \textit{corrected} cộng thêm ảnh mới từ web). Đề tài dùng bản \textit{enhanced} làm dữ liệu chính, bản \textit{corrected} chỉ để đối chiếu. Toàn bộ ảnh có định dạng \texttt{.jpg}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth,height=0.6\textheight,keepaspectratio]{Chương 2/pic/samples.png}
+\caption{Một số ảnh mẫu theo từng lớp.}\label{fig:samples}
+\end{figure}

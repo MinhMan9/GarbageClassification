@@ -1,0 +1,8 @@
+\section{Mục tiêu và nguyên tắc}
+Tiền xử lý nhằm tạo ra tập dữ liệu sạch, được chia cố định và đọc theo một cách thống nhất. Các nguyên tắc được áp dụng:
+\begin{itemize}
+    \item Loại ảnh trùng trước khi chia dữ liệu, để một ảnh không xuất hiện đồng thời ở tập học và tập kiểm tra.
+    \item Chia phân tầng theo lớp với \texttt{seed} cố định bằng 42.
+    \item Từ điển thị giác chỉ được học từ tập train.
+    \item Tập final test không dùng để chọn mô hình hay siêu tham số.
+\end{itemize}

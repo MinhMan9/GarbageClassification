@@ -1,0 +1,11 @@
+\section{Kết luận}
+\label{sec:concl}
+Trên tập dev, các cấu hình sử dụng đặc trưng học sâu đạt Macro-F1 cao hơn các cấu hình sử dụng đặc trưng truyền thống trong phạm vi khảo sát. ResNet50 + LinearSVC sau điều chỉnh siêu tham số đạt Macro-F1 trung bình cao nhất ($0.9451$), so với $0.5764$ của SIFT-BoVW + PCA 256 + SVM RBF ở hướng truyền thống.
+
+Hiệu năng phụ thuộc vào sự kết hợp giữa đặc trưng và bộ phân loại. SVM RBF đạt kết quả cao nhất trên SIFT-BoVW, trong khi LR và LinearSVC đạt kết quả cao trên cả ba đặc trưng học sâu. Điều chỉnh siêu tham số cải thiện kết quả của hai cấu hình tuyến tính được khảo sát tiếp ở hướng học sâu, nhưng không cải thiện kết quả RF trên ResNet50. Bổ sung histogram màu vào HOG cũng cho mức cải thiện đáng kể trong cấu hình LR đã thử.
+
+Phân tích dự đoán OOF cho thấy nhầm lẫn giữa các lớp thủy tinh và nhựa vẫn cần được chú ý. Hai cấu hình học sâu có Macro-F1 cao nhất mắc lỗi trên những tập ảnh không hoàn toàn giống nhau; cấu hình có Macro-F1 cao hơn không cải thiện đồng thời mọi lớp.
+
+Đối với giảm chiều, SIFT-BoVW + SVM RBF duy trì Macro-F1 gần với cấu hình không PCA khi giảm từ 500 xuống 128 chiều. ViT-B/16 + LR với PCA 512 giảm 33.3\% dung lượng mỗi vector và giảm khoảng 0.23 điểm phần trăm Macro-F1, nhưng không làm giảm thời gian fit trong các phép đo hiện có. Hiệu quả của PCA vì vậy cần được xem xét đồng thời theo hiệu năng phân loại và chi phí tính toán.
+
+Trên final test gồm 3\,174 ảnh, ResNet50 + LinearSVC đạt Macro-F1 $0.9557$, ViT-B/16 + LR đạt $0.9477$ và EfficientNet-B0 + LR đạt $0.9418$; hai cấu hình truyền thống SIFT-BoVW và HOG kết hợp PCA và SVM RBF đạt $0.6092$ và $0.5790$. Kết quả này giữ nguyên thứ tự giữa các cấu hình đã quan sát trên tập development.

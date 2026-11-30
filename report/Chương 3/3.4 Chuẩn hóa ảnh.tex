@@ -1,0 +1,7 @@
+\section{Chuẩn hóa ảnh đầu vào}
+Ảnh không bị kéo giãn hoặc đệm viền vì kích thước ảnh gắn với lớp. Trước khi trích đặc trưng, mọi ảnh được xử lý theo cùng một cách:
+\begin{enumerate}
+    \item Đưa cạnh ngắn về 256 pixel, giữ nguyên tỷ lệ khung hình.
+    \item Cắt giữa vùng $224\times224$.
+\end{enumerate}
+Với ba mạng học sâu, ảnh được chuẩn hóa thêm bằng trung bình $(0.485, 0.456, 0.406)$ và độ lệch chuẩn $(0.229, 0.224, 0.225)$ của ImageNet. Danh sách ảnh kèm tập tương ứng (\texttt{meta.csv}), ánh xạ nhãn và cấu hình được lưu lại để dùng chung.

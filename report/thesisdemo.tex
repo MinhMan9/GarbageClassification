@@ -1,0 +1,107 @@
+% this package is designed by: thanhhungqb@gmail.com
+% more information and update: 
+%   https://github.com/thanhhungqb/thesis-template
+\documentclass[12pt,a4paper,oneside]{book} % twoside for draft
+
+%\usepackage{babel}
+\usepackage[utf8]{vietnam}
+%\usepackage{times}
+%\usepackage{graphicx}
+
+\usepackage{mathptmx}	% same Time New Roma
+%\renewcommand{\rmdefault}{phv} % Arial
+%\renewcommand{\sfdefault}{phv} % Arial
+
+\usepackage{fancyhdr}
+\usepackage{algorithm2e}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+\usepackage{bkthesis}
+
+% TODO: cập nhật tên môn học, danh sách thành viên, giảng viên, lớp, nhóm, thời gian
+\crname{BÁO CÁO BÀI TẬP LỚN
+
+MÔN HỌC MÁY}
+\title{Phân loại rác thải tại nguồn từ ảnh}
+\csmembers{
+T & 20 & \textit{\small 2@hcmut.edu.vn} \\\hline
+L & 2 & \textit{\small @hcmut.edu.vn}\\\hline
+N & 23 & \textit{\small 020705@hcmut.edu.vn}\\\hline
+N & 23 & \textit{\small @hcmut.edu.vn} \\\hline
+L & 221 & \\
+}
+
+\csCouncil{Khoa học máy tính}
+\csSupervise{T}
+\csClass{L01}
+\csGroup{10}
+\csReviewer{}
+\cttime{11/2026}
+\thesislayout
+
+\begin{document}
+\coverpage
+
+\thispagestyle{empty}
+\vspace*{\fill}
+% TODO: cập nhật link GitHub của nhóm
+\begin{center}
+    \textbf{GitHub Repository:} \\[0.3cm]
+    \href{https://github.com}
+         {\texttt{https://github.com}}
+\end{center}
+\vspace*{\fill}
+\newpage
+
+\frontmatter
+
+\tableofcontents
+
+\chapter*{Phân công công việc}
+\addcontentsline{toc}{chapter}{Phân công công việc}
+% TODO: cập nhật bảng phân công theo nhóm hiện tại
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{3.2cm}|p{1.8cm}|p{7.2cm}|p{1.8cm}|}
+\hline
+\textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nội dung phụ trách} & \textbf{Tỷ lệ đóng góp} \\
+\hline
+T & 20 & Pipeline học máy truyền thống và viết báo cáo. & 100\% \\
+\hline
+L & 23 & Pipeline học sâu và viết báo cáo. & 100\% \\
+\hline
+N & 23 & Pipeline học sâu và viết báo cáo. & 100\% \\
+\hline
+N & 23 & EDA và viết báo cáo. & 100\% \\
+\hline
+L & 22 & Tiền xử lý dữ liệu và viết báo cáo. & 100\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\mainmatter
+
+\fancyhead{}
+\renewcommand{\footrulewidth}{0.4pt}
+\pagestyle{fancy}
+
+\input{Chương 1/Chương 1.tex}
+\input{Chương 2/Chương 2.tex}
+\input{Chương 3/Chương 3.tex}
+\input{Chương 4/Chương 4.tex}
+\input{Chương 5/Chương 5.tex}
+\input{Chương 6/Chương 6.tex}
+\input{Chương 7/Chương 7.tex}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

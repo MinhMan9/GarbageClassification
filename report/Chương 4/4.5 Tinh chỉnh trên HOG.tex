@@ -1,0 +1,21 @@
+\section{Điều chỉnh siêu tham số trên đặc trưng HOG}
+\label{subsec:hog}
+Nghiên cứu khảo sát Logistic Regression, SVM tuyến tính và Random Forest; SVM tuyến tính trên HOG được triển khai bằng \texttt{SGDClassifier} với \texttt{loss=hinge} và \texttt{penalty=l2}, thay cho \texttt{LinearSVC} để giảm chi phí tính toán. Vì thuật toán tối ưu khác nhau, không thể quy mọi chênh lệch giữa HOG và SIFT-BoVW cho riêng loại đặc trưng.
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.485\linewidth}\includegraphics[width=\linewidth]{Chương 4/pic/trad_cell12_out2.png}\caption{LR trên HOG.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.485\linewidth}\includegraphics[width=\linewidth]{Chương 4/pic/trad_cell13_out2.png}\caption{SVM tuyến tính (SGD).}\end{subfigure}
+\caption{Macro-F1 trên \textit{train} và \textit{validation} khi thay đổi mức chính quy hóa trên HOG.}\label{fig:hog-tuning}
+\end{figure}
+
+Hình~\ref{fig:hog-tuning} minh họa ảnh hưởng của regularization đối với LR và SVM tuyến tính. Giảm $C$ của LR từ $0.0005$ xuống $0.0001$ làm Macro-F1 xác thực tăng từ $0.3832$ lên $0.3952\pm0.0099$. So với LR ban đầu ($C=1$), khoảng cách Macro-F1 giữa huấn luyện và xác thực giảm từ 67.68 xuống 22.19 điểm phần trăm. Với SGDClassifier, $\alpha$ lớn hơn tương ứng mức chính quy hóa mạnh hơn; $\alpha=1$ đạt $0.3877\pm0.0084$, cao nhất trong các giá trị đã thử. Với RF, giảm \texttt{max\_depth} từ 15 xuống 12 giới hạn độ phức tạp của cây và làm Macro-F1 tăng từ $0.3437$ lên $0.3778\pm0.0132$.
+
+\begin{table}[H]\centering\caption{Kết quả sau khi mở rộng lưới siêu tham số trên HOG}\label{tab:hogbest}
+\small\begin{tabularx}{\linewidth}{@{}llXc@{}}\toprule
+Bộ phân loại & Cấu hình tốt nhất ban đầu & Sau khi mở rộng & Macro-F1 sau khảo sát\\\midrule
+LR & $C=0.0005$: 0.3832 & $C=0.0001$ & $0.3952\pm0.0099$\\
+SVM (SGD) & $\alpha=1$: 0.3877 & Không thay đổi & $0.3877\pm0.0084$\\
+RF & Độ sâu 15: 0.3437 & Độ sâu 12 & $0.3778\pm0.0132$\\\bottomrule
+\end{tabularx}\end{table}
+
+Các kết quả ở Bảng~\ref{tab:hogbest} cho thấy ba cấu hình HOG không PCA đạt Macro-F1 gần nhau và thấp hơn cấu hình SIFT-BoVW tốt nhất trong khảo sát. Việc mở rộng lưới giúp khảo sát thêm các giá trị khi cấu hình đạt kết quả cao nhất nằm ở biên lưới ban đầu. Các thí nghiệm PCA ở mục sau khảo sát thêm HOG kết hợp SVM RBF; kết quả của tổ hợp này không được xem là tác động của PCA riêng lẻ.

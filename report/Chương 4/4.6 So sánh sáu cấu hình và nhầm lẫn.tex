@@ -1,0 +1,49 @@
+\section{So sánh sáu cấu hình và phân tích nhầm lẫn}
+\label{subsec:traderror}
+Để đối chiếu các kết quả sau điều chỉnh siêu tham số, Bảng~\ref{tab:trad-six} tập hợp sáu cấu hình tương ứng với ba nhóm bộ phân loại và hai loại đặc trưng truyền thống, khi chưa áp dụng PCA.
+
+\begin{table}[H]\centering\caption{Kết quả tốt nhất theo từng cặp bộ phân loại và đặc trưng truyền thống}\label{tab:trad-six}
+\small\begin{tabular}{@{}llccc@{}}\toprule
+Đặc trưng & Bộ phân loại & Macro-F1 ($\bar m\pm\mathrm{SD}$) & Accuracy & Huấn luyện (s/fold)\\\midrule
+SIFT-BoVW & LR & $0.5111\pm0.0053$ & 0.6086 & 1.14\\
+SIFT-BoVW & SVM RBF & \textbf{$0.5715\pm0.0108$} & 0.6772 & 114.22\\
+SIFT-BoVW & RF & $0.4932\pm0.0121$ & 0.5972 & 1.22\\
+HOG & LR & $0.3952\pm0.0099$ & 0.5175 & 7.92\\
+HOG & SVM (SGD) & $0.3877\pm0.0084$ & 0.5351 & 17.72\\
+HOG & RF & $0.3778\pm0.0132$ & 0.5292 & 30.65\\\bottomrule
+\end{tabular}\end{table}
+
+Ở cả ba họ bộ phân loại, các cấu hình SIFT-BoVW đạt Macro-F1 cao hơn cấu hình HOG tương ứng. Trên HOG chưa giảm chiều, Macro-F1 của ba họ bộ phân loại chỉ dao động từ $0.3778$ đến $0.3952$. SVM RBF trên SIFT-BoVW có Macro-F1 cao nhất nhưng cũng có thời gian huấn luyện trung bình lớn hơn các cấu hình còn lại trong Bảng~\ref{tab:trad-six}. Do các cấu hình sử dụng số chiều và cách triển khai SVM khác nhau, sự khác biệt về thời gian không thể quy riêng cho loại đặc trưng.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{Chương 4/pic/trad_cell19_out3.png}
+\caption{So sánh Macro-F1 giữa các bộ phân loại trên HOG và SIFT-BoVW.}\label{fig:trad-six}
+\end{figure}
+
+Để xác định các lớp có hiệu năng thấp, nghiên cứu phân tích ma trận nhầm lẫn và F1 theo lớp từ dự đoán OOF của cấu hình có Macro-F1 cao nhất trên mỗi loại đặc trưng chưa giảm chiều.
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.52\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Chương 4/pic/trad_cell20_out1_panel1.png}
+\caption{Ma trận nhầm lẫn OOF.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{Chương 4/pic/trad_cell20_out1_panel2.png}
+\caption{F1 theo từng lớp.}
+\end{subfigure}
+\caption{Phân tích lỗi của SIFT-BoVW + SVM RBF.}
+\label{fig:trad-cm-sift}
+\end{figure}
+
+Ở cấu hình này, lớp \texttt{green-glass} có F1 khoảng $0.345$ và Recall $30.2\%$: $19.3\%$ ảnh thuộc lớp này bị dự đoán là \texttt{brown-glass}. Theo chiều ngược lại, khoảng $20.6\%$ ảnh \texttt{brown-glass} bị dự đoán thành \texttt{green-glass}. Với \texttt{white-glass}, tỷ lệ bị dự đoán thành \texttt{plastic} khoảng $10.6\%$. Ma trận nhầm lẫn cho biết hướng nhầm lẫn; biểu đồ F1 giúp nhận ra những lớp có kết quả thấp hơn trung bình.
+
+Đối với HOG + Logistic Regression, ma trận OOF được trình bày riêng tại Hình~\ref{fig:trad-cm-hog} để kiểm tra xem các lớp khó có trùng với SIFT-BoVW hay không.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.80\linewidth]{Chương 4/pic/trad_cell20_out3_panel1.png}
+\caption{Ma trận nhầm lẫn OOF của HOG + Logistic Regression sau điều chỉnh siêu tham số}\label{fig:trad-cm-hog}
+\end{figure}
+
+Cả hai cấu hình đều ghi nhận nhầm lẫn giữa các lớp thủy tinh và nhựa. Do bộ phân loại cũng khác nhau, chưa thể quy sự khác biệt trong ma trận nhầm lẫn riêng cho HOG hoặc SIFT-BoVW.

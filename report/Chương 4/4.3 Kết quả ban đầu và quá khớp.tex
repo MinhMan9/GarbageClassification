@@ -1,0 +1,14 @@
+\section{Kết quả ban đầu và dấu hiệu quá khớp}
+\label{subsec:tradbase}
+Để xác định mức tham chiếu, hai chiến lược của \texttt{DummyClassifier} được đánh giá trước khi huấn luyện Logistic Regression (\texttt{C=1}, \texttt{class\_weight=balanced}) trên HOG và SIFT-BoVW. Với \texttt{most\_frequent}, mô hình luôn dự đoán lớp phổ biến nhất; với \texttt{stratified}, nhãn được lấy ngẫu nhiên theo phân bố ước lượng từ tập huấn luyện của từng fold.
+
+\begin{table}[H]\centering\caption{Kết quả đánh giá ban đầu của hướng truyền thống trên \textit{development} (5-fold CV).}\label{tab:tradbase}
+\small\begin{tabular}{@{}llcc@{}}\toprule
+Bộ phân loại & Đặc trưng & Macro-F1 ($\bar m\pm\mathrm{SD}$) & Accuracy\\\midrule
+Dummy - most frequent & Không dùng & 0.0416 $\pm$ 0.0000 & 0.3331\\
+Dummy - stratified & Không dùng & 0.0793 $\pm$ 0.0038 & 0.1561\\
+Logistic Regression & SIFT-BoVW & 0.4600 $\pm$ 0.0051 & 0.5628\\
+Logistic Regression & HOG & 0.3232 $\pm$ 0.0087 & 0.4662\\\bottomrule
+\end{tabular}\end{table}
+
+Bảng~\ref{tab:tradbase} cho thấy Dummy most-frequent đạt Accuracy $0.3331$ nhưng Macro-F1 chỉ $0.0416$, minh họa hạn chế của Accuracy khi dữ liệu mất cân bằng. Với LR, SIFT-BoVW đạt Macro-F1 cao hơn HOG khoảng 13.68 điểm phần trăm. Trên HOG, Macro-F1 huấn luyện đạt $1.0000$, trong khi Macro-F1 xác thực chỉ đạt $0.3232$, tạo khoảng cách 67.68 điểm phần trăm. Đây là dấu hiệu quá khớp (overfitting) và là cơ sở để khảo sát mức chính quy hóa (regularization).

@@ -1,0 +1,22 @@
+\section{Kết quả ban đầu của chín tổ hợp bộ phân loại và đặc trưng học sâu}
+\label{subsec:deepbase}
+Ba loại vector đặc trưng học sâu được đưa vào LR, LinearSVC và RF. LR sử dụng $C=1$ và solver \texttt{lbfgs}; LinearSVC sử dụng $C=0.001$, \texttt{dual=True}, \texttt{max\_iter=5000}; RF sử dụng 100 cây, \texttt{max\_depth=None}, \texttt{max\_features=sqrt} và \texttt{min\_samples\_leaf=1}. LR và LinearSVC có bước \texttt{StandardScaler}, còn RF nhận vector chưa chuẩn hóa. Cả ba bộ phân loại không sử dụng trọng số lớp (\texttt{class\_weight=None}). Cả chín cấu hình dùng cùng năm fold.
+
+Dummy most-frequent đạt Macro-F1 $0.0416$ và Accuracy $0.3331$. Các cấu hình kết hợp LR với đặc trưng học sâu đều đạt Macro-F1 cao hơn nhiều so với baseline này, cho thấy các vector trích xuất từ mô hình tiền huấn luyện mang thông tin hữu ích cho phân loại 12 lớp rác.
+
+\begin{table}[H]\centering\caption{Chín tổ hợp bộ phân loại - biểu diễn học sâu trước điều chỉnh siêu tham số, Macro-F1 trung bình $\pm$ SD.}\label{tab:deep9}
+\small\begin{tabular}{@{}lccc@{}}\toprule
+Đặc trưng & Logistic Regression & LinearSVC & Random Forest\\\midrule
+ResNet50 & $0.9275\pm0.0036$ & \textbf{$0.9417\pm0.0033$} & $0.9082\pm0.0064$\\
+EfficientNet-B0 & $0.9401\pm0.0024$ & $0.9385\pm0.0064$ & $0.8882\pm0.0050$\\
+ViT-B/16 & $0.9411\pm0.0033$ & $0.9410\pm0.0060$ & $0.8916\pm0.0074$\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\linewidth]{Chương 5/pic/deep_cell11_out0.png}
+    \caption{Macro-F1 của chín tổ hợp bộ phân loại và đặc trưng học sâu}
+    \label{fig:deep-nine}
+\end{figure}
+
+LR và LinearSVC đạt Macro-F1 cao hơn RF trên cả ba loại đặc trưng học sâu trong các cấu hình ban đầu. ViT-B/16 đạt kết quả cao nhất với LR; ResNet50 đạt kết quả cao nhất với LinearSVC và RF. EfficientNet-B0 kết hợp LR cũng đạt kết quả gần với ViT-B/16. LinearSVC trên ResNet50 đạt Macro-F1 trung bình cao nhất, nhưng chỉ cao hơn LR trên ViT-B/16 khoảng 0.06 điểm phần trăm. Kết quả cho thấy thứ tự hiệu năng của các loại đặc trưng phụ thuộc vào bộ phân loại được sử dụng.

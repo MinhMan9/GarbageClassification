@@ -1,0 +1,16 @@
+\section{Kích thước ảnh và nguồn ảnh}
+Chiều rộng ảnh từ 51 đến 1000 pixel, chiều cao từ 100 đến 990 pixel. Kích thước tập trung thành vài cụm; năm kích thước phổ biến nhất là $400\times533$ (2\,592 ảnh), $512\times384$ (2\,356), $225\times225$ (1\,992), $400\times534$ (1\,078) và $275\times183$ (685), chiếm khoảng 55\% dữ liệu. Tỷ lệ khung hình tập trung ở 0.75, 1.0 và 1.33. Dung lượng tệp có trung vị khoảng 13 KB.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 2/pic/image_size.png}
+\caption{Phân bố chiều rộng, chiều cao, tỷ lệ khung hình và dung lượng ảnh.}\label{fig:image_size}
+\end{figure}
+
+Kích thước ảnh liên hệ mạnh với nhãn:
+\begin{itemize}
+    \item Hai kích thước $400\times533$ và $400\times534$ (3\,670 ảnh) gần như chỉ chứa \texttt{clothes} (90.9\%) và \texttt{shoes} (9.0\%), chiếm 63\% số ảnh \texttt{clothes}.
+    \item Kích thước $512\times384$ (2\,356 ảnh) không có \texttt{clothes}, \texttt{shoes} và \texttt{trash}.
+    \item Kích thước $225\times225$ và $275\times183$ trải trên 11 lớp và không có \texttt{clothes}.
+\end{itemize}
+
+Do đó mô hình có thể học tắt theo kích thước hoặc phong cách chụp của từng nguồn ảnh thay vì đặc điểm của vật thể.

@@ -1,0 +1,20 @@
+\section{Thay đổi hiệu năng sau điều chỉnh siêu tham số}
+\label{subsec:deeptune}
+Từ kết quả khảo sát ban đầu, ba cấu hình được chọn để điều chỉnh siêu tham số gồm LR + ViT-B/16, LinearSVC + ResNet50 và RF + ResNet50. Ở mỗi fold ngoài, \texttt{GridSearchCV} lựa chọn siêu tham số bằng một phép chia phân tầng bên trong: 20\% dữ liệu huấn luyện của fold ngoài được dành làm tập xác thực để so sánh theo Macro-F1. Sau bước lựa chọn, mô hình được huấn luyện lại trên toàn bộ phần huấn luyện của fold ngoài rồi mới dự đoán trên phần xác thực của fold đó. Lưới thử: $C\in\{0.1,1,10\}$ cho LR; $C\in\{0.0003,0.001,0.003\}$ cho LinearSVC; \texttt{min\_samples\_leaf}$\in\{1,2\}$ cho RF. Như vậy, việc chọn tham số dựa trên một phép chia xác thực bên trong cho mỗi fold ngoài, không phải kiểm định chéo nhiều fold ở vòng trong.
+
+\begin{table}[H]\centering\caption{Macro-F1 trước và sau điều chỉnh siêu tham số của ba cấu hình học sâu, đánh giá trên năm fold ngoài.}\label{tab:deep-tune}
+\small\begin{tabularx}{\linewidth}{@{}Xccc@{}}\toprule
+Cấu hình & Trước tuning & Sau tuning ($\bar m\pm\mathrm{SD}$) & $\Delta$ (điểm \%)\\\midrule
+LR + ViT-B/16 & 0.9411 & $0.9440\pm0.0034$ & $+0.30$\\
+LinearSVC + ResNet50 & 0.9417 & \textbf{$0.9451\pm0.0030$} & $+0.34$\\
+RF + ResNet50 & 0.9082 & $0.9051\pm0.0040$ & $-0.30$\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.89\linewidth]{Chương 5/pic/deep_cell16_out0.png}
+    \caption{Mức thay đổi Macro-F1 sau điều chỉnh siêu tham số}
+    \label{fig:deep-tune-delta}
+\end{figure}
+
+LR chọn $C=0.1$ ở ba fold và $C=1$ ở hai fold còn lại. LinearSVC chọn $C=0.003$ ở cả năm fold; đây là giá trị lớn nhất trong lưới đã thử. Sau điều chỉnh, Macro-F1 trung bình của ResNet50 + LinearSVC cao hơn ViT-B/16 + LR khoảng 0.11 điểm phần trăm. LinearSVC đạt Macro-F1 cao hơn LR ở ba fold và thấp hơn ở hai fold, nên chưa đủ căn cứ để khẳng định một cấu hình có hiệu năng cao hơn một cách ổn định trên dữ liệu mới. Với RF, \texttt{min\_samples\_leaf} bằng 1 được chọn ở ba fold và bằng 2 ở hai fold; Macro-F1 trung bình giảm khoảng 0.30 điểm phần trăm. Kết quả cho thấy lựa chọn siêu tham số trên tập xác thực bên trong không bảo đảm cải thiện hiệu năng trên tập xác thực bên ngoài. Các giá trị này đánh giá quy trình lựa chọn siêu tham số trong từng fold, không phải điểm CV của một cấu hình cố định sau bàn giao.

@@ -1,0 +1,24 @@
+\section{Ảnh hưởng của PCA đến hiệu năng phân loại trên ViT-B/16}
+\label{subsec:deeppca}
+Thí nghiệm giữ cố định ViT-B/16 + LR với $C=1$ và cùng năm fold, chỉ thay đổi bước giảm chiều: không PCA (768 chiều), PCA 512 và PCA 256. Các tham số của \texttt{StandardScaler} và PCA được học từ phần huấn luyện của từng fold. Kết quả được đối chiếu với cấu hình ban đầu $C=1$, không phải quy trình lựa chọn siêu tham số ở Mục~\ref{subsec:deeptune} hoặc cấu hình $C=0.1$ được huấn luyện lại để bàn giao.
+
+% Thoi gian lay tu pca_cv_summary.csv va pca512_cv_summary.csv.
+\begin{table}[H]\centering\caption{So sánh PCA trên ViT-B/16 + LR ($C=1$), đánh giá bằng cùng năm fold.}\label{tab:deep-pca}
+\small\begin{tabularx}{\linewidth}{@{}Xccc@{}}\toprule
+Chỉ số & Gốc 768 & PCA 512 & PCA 256\\\midrule
+Macro-F1 (trung bình $\pm$ SD) & $0.9411\pm0.0033$ & $0.9388\pm0.0039$ & $0.9207\pm0.0030$\\
+Accuracy & 0.9593 & 0.9581 & 0.9459\\
+Phương sai giữ lại & 100\% & 95.83\% & 83.73\%\\
+Dung lượng vector (float32) & 3\,072 byte & 2\,048 byte & 1\,024 byte\\
+Huấn luyện (s/fold) & 0.20 & 0.66 & 0.45\\
+Dự đoán (s/fold) & 0.0029 & 0.0048 & 0.0038\\\bottomrule
+\end{tabularx}\end{table}
+
+PCA 512 giảm 33.3\% dung lượng mỗi vector nhưng Macro-F1 giảm khoảng 0.23 điểm phần trăm; PCA 256 giảm 66.7\% dung lượng và làm Macro-F1 giảm khoảng 2.04 điểm phần trăm. Với PCA 256, F1 OOF của \texttt{plastic}, \texttt{white-glass}, \texttt{metal} và \texttt{green-glass} giảm lần lượt 5.11, 4.62, 4.03 và 2.45 điểm phần trăm. Hình~\ref{fig:deep-pca-fold-class} cho thấy Recall cũng giảm không đồng đều: \texttt{metal} giảm 4.33 điểm phần trăm, \texttt{white-glass} giảm 3.78, \texttt{plastic} giảm 3.47, trong khi \texttt{clothes} chỉ giảm 0.19 điểm phần trăm. Do đó, giảm chiều có thể ảnh hưởng đáng kể hơn đến một số lớp so với mức giảm của chỉ số tổng hợp.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{Chương 5/pic/deep_cell29_out0.png}
+\caption{Biến động Macro-F1 theo từng fold và thay đổi Recall theo lớp khi nén từ 768 xuống 256 chiều trên ViT-B/16 + LR}\label{fig:deep-pca-fold-class}
+\end{figure}
+
+Tỷ lệ phương sai được giữ lại phản ánh phương sai trong không gian đặc trưng đã chuẩn hóa, không phải tỷ lệ thông tin về nhãn được bảo toàn. Dung lượng mỗi vector trong Bảng~\ref{tab:deep-pca} chưa bao gồm tham số chuẩn hóa và phép chiếu PCA. Riêng ma trận thành phần PCA 512 và PCA 256 lưu dưới dạng float32 lần lượt cần 1\,572\,864 byte và 786\,432 byte. Vì vậy, giảm dung lượng mỗi vector không đồng nghĩa giảm tổng dung lượng pipeline. Thời gian fit trong bảng bao gồm chuẩn hóa, PCA (nếu có) và huấn luyện LR; thời gian dự đoán gồm các bước biến đổi tương ứng và dự đoán nhãn. PCA 512 được chạy bổ sung ở lượt thực nghiệm riêng nên không diễn giải các chênh lệch thời gian nhỏ như kết quả benchmark được kiểm soát. Trong các phép đo đã lưu, cả hai cấu hình PCA đều có thời gian fit cao hơn cấu hình không PCA.

@@ -1,0 +1,29 @@
+\section{Phân bố của các lớp}
+Dữ liệu mất cân bằng rõ rệt: \texttt{clothes} chiếm 33.31\% và \texttt{shoes} chiếm 12.64\%, mười lớp còn lại chỉ chiếm từ 3.90\% đến 6.98\%. Tỷ lệ giữa lớp lớn nhất và nhỏ nhất là 8.54.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth,height=0.42\textheight,keepaspectratio]{Chương 2/pic/class_dist.png}
+\caption{Phân bố số ảnh theo lớp (bản \textit{enhanced}).}\label{fig:class_dist}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Số ảnh theo lớp của hai phiên bản dữ liệu.}\label{tab:versions}
+\begin{tabular}{lrrr}\toprule
+Lớp & Corrected & Enhanced & Chênh lệch\\\midrule
+\texttt{clothes} & 5286 & 5286 & +0\\
+\texttt{shoes} & 2007 & 2006 & -1\\
+\texttt{paper} & 1043 & 1108 & +65\\
+\texttt{biological} & 983 & 1035 & +52\\
+\texttt{battery} & 944 & 979 & +35\\
+\texttt{cardboard} & 896 & 936 & +40\\
+\texttt{plastic} & 864 & 901 & +37\\
+\texttt{metal} & 767 & 837 & +70\\
+\texttt{white-glass} & 764 & 796 & +32\\
+\texttt{trash} & 697 & 726 & +29\\
+\texttt{green-glass} & 613 & 641 & +28\\
+\texttt{brown-glass} & 603 & 619 & +16\\
+Tổng & 15467 & 15870 & +403\\
+\bottomrule\end{tabular}
+\end{table}
+
+Bản \textit{enhanced} bổ sung ảnh cho 10 trong 12 lớp, nhiều nhất ở \texttt{metal} (+70) và \texttt{paper} (+65). Lớp lớn nhất không được bổ sung nên mức mất cân bằng gần như không cải thiện (từ khoảng 8.77 xuống 8.54). Một mô hình luôn dự đoán \texttt{clothes} đã đạt khoảng 33\% accuracy, vì vậy accuracy không đủ để đánh giá.

@@ -1,0 +1,6 @@
+\section{Làm sạch dữ liệu}
+\textbf{Loại ảnh trùng.} Các bản trùng cùng nhãn chỉ giữ một bản; nhóm trùng khác nhãn bị loại cả nhóm vì không xác định được nhãn đúng. Cả hai nhóm trùng đều khác nhãn nên 4 ảnh bị loại, còn lại 15\,866 ảnh.
+
+\textbf{Chuẩn hóa chế độ màu.} Ảnh luôn được chuyển về \texttt{RGB} khi đọc. Ảnh \texttt{RGBA} và \texttt{P} được ghép lên nền trắng trước khi bỏ kênh alpha, để vùng trong suốt không biến thành màu đen.
+
+\textbf{Mã hóa nhãn.} Mỗi lớp được gán một số từ 0 đến 11 theo thứ tự bảng chữ cái, từ \texttt{battery} (0) đến \texttt{white-glass} (11).
