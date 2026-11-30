@@ -1,7 +1,7 @@
-"""Trích đặc trưng (notebook 03: truyền thống; 04: deep sẽ thêm vào phần "Deep" cuối file).
+"""Trích đặc trưng (notebook 03: truyền thống; notebook 04: deep, phần "Deep" cuối file).
 
 # Traditional
-Đặc trưng: hog, sift_bovw, color_hist, color_moments, lbp và đặc trưng ghép hog_color.
+Đặc trưng lưu ra: hog, sift_bovw và hog_color (= hog ghép histogram màu HSV color_hist; color_hist không lưu riêng).
 Đầu vào là kết quả của 02_data_prep: data/processed/meta.csv (đường dẫn, nhãn, cột split = train/val/test)
 và data/processed/config.json (seed, img_size).
 Mọi đặc trưng được lưu thành artifacts/features/<tên>.npy (float32), dòng i ứng với dòng i của meta.csv
@@ -23,8 +23,17 @@ rồi chạy lại notebook 03 (chỉ đặc trưng bị ảnh hưởng mới c�
     [BOVW_FIT]    extract_sift_bovw  : fit từ điển trên (1: tập train | 2: train + val)
     [COLOR_HIST]  _color_hist_vector : histogram HSV (1: 3D 8x4x4 = 128 chiều | 2: từng kênh 16+8+8 = 32)
     [COLOR_REGION] _region           : vùng tính màu (1: cả ảnh | 2: 60% ở giữa, bớt ảnh hưởng của nền)
-    [LBP]         _lbp_vector        : (1: P8 R1 lưới 4x4 = 160 chiều | 2: toàn ảnh P8 R1 = 10 | 3: toàn ảnh P16 R2 = 18)
     [COMBINE]     combine_features   : ghép đặc trưng (1: L2-chuẩn hóa từng phần rồi nối | 2: nối thẳng)
+
+# Deep
+Đặc trưng: resnet50 (2048), efficientnet_b0 (1280), vit_b16 (768), lấy từ mạng pretrain ImageNet của torchvision,
+đóng băng hoàn toàn (eval + inference_mode, không augmentation), bỏ head phân loại, giữ vector lớp áp chót.
+Ảnh nạp qua cùng load_image như trên rồi chuẩn hóa mean/std ImageNet, tức đúng eval_tf của 02.
+Đổi phương án theo cùng cách như trên, rồi chạy lại notebook 04.
+
+    [RESNET_WEIGHTS] _deep_weights   : trọng số ResNet-50 (1: IMAGENET1K_V1 | 2: IMAGENET1K_V2)
+    [DEEP_SIZE]      _deep_size      : cỡ ảnh vào mạng (1: 224 | 2: 128, ViT bị bỏ qua)
+    [DEEP_NORM]      _deep_norm      : hậu xử lý (1: lưu thô | 2: L2-chuẩn hóa từng dòng)
 
 Đừng đặt ghi chú tự do bên trong các khối: công cụ kiểm thử bật/tắt khối bằng cách thêm/bỏ tiền tố "# ".
 """
@@ -38,7 +47,7 @@ import numpy as np
 import pandas as pd
 import yaml
 from PIL import Image
-from skimage.feature import hog, local_binary_pattern
+from skimage.feature import hog
 from sklearn.cluster import MiniBatchKMeans
 from threadpoolctl import threadpool_limits
 
@@ -135,13 +144,31 @@ def _run(func, items, cfg, centers=None, n_jobs=None):
         return list(ex.map(func, items, chunksize=32))
 
 
+# Đặc trưng truyền thống lưu ra ở notebook 03 -> các khối lựa chọn ảnh hưởng tới nó (ghi vào <tên>.json)
+TRADITIONAL = {
+    "hog": ["resize", "hog"],
+    "sift_bovw": ["resize", "sift_points", "bovw_fit"],
+    "hog_color": ["resize", "hog", "color_region", "color_hist", "combine"],
+}
+
+
+def _extract_keys(name):
+    """Các khóa của ACTIVE liên quan tới đặc trưng `name` (để .json không ghi cấu hình của đặc trưng khác)."""
+    if name in TRADITIONAL:
+        return TRADITIONAL[name]
+    if name in DEEP_MODELS:
+        return ["resize", "deep_size", "deep_norm"] + (["resnet_weights"] if name == "resnet50" else [])
+    return list(ACTIVE)
+
+
 def save_features(name, X, cfg, extra=None):
     """Lưu <features_dir>/<name>.npy (float32) và <name>.json (cấu hình đã dùng)."""
     fill_active()
     os.makedirs(cfg["features_dir"], exist_ok=True)
     X = np.ascontiguousarray(X, dtype=np.float32)
     np.save(os.path.join(cfg["features_dir"], f"{name}.npy"), X)
-    meta = {"name": name, "shape": list(X.shape), "prep": cfg["prep"], "extract": dict(ACTIVE),
+    extract = {k: ACTIVE[k] for k in _extract_keys(name) if k in ACTIVE}
+    meta = {"name": name, "shape": list(X.shape), "prep": cfg["prep"], "extract": extract,
             "img_size": cfg["img_size"], "seed": cfg["seed"], **(extra or {})}
     with open(os.path.join(cfg["features_dir"], f"{name}.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1, ensure_ascii=False, default=float)
@@ -257,10 +284,8 @@ def _encode_all(meta, centers, cfg):
 
 
 def extract_sift_bovw(meta, splits, cfg):
-    """SIFT + BoVW. Trả về dict {tên đặc trưng: (X, thống kê)}.
-
-    Final test không bao giờ được dùng để fit từ điển.
-    """
+    """SIFT + BoVW cho mọi ảnh trong meta. Trả về (X, thống kê). Final test không bao giờ được dùng để fit từ điển."""
+    t = time.time()
     # ===== [BOVW_FIT] CÁCH 1: fit từ điển chỉ trên tập train (ĐANG DÙNG) =====
     ACTIVE["bovw_fit"] = "train"
     centers = _fit_vocab(meta, splits["train"], cfg)
@@ -268,11 +293,12 @@ def extract_sift_bovw(meta, splits, cfg):
     # ACTIVE["bovw_fit"] = "train_val"
     # centers = _fit_vocab(meta, splits["train"] + splits["val"], cfg)
     # ===== hết [BOVW_FIT] =====
-    return {"sift_bovw": _encode_all(meta, centers, cfg)}
+    X, st = _encode_all(meta, centers, cfg)
+    return X, {**st, "seconds": round(time.time() - t, 1)}
 
 
 # --------------------------------------------------------------------------- #
-# Traditional: màu và kết cấu
+# Traditional: màu
 # --------------------------------------------------------------------------- #
 def _region(arr):
     """Vùng ảnh dùng để tính đặc trưng màu."""
@@ -305,42 +331,6 @@ def _color_hist_one(rel):
     return _color_hist_vector(_load(rel))
 
 
-def _color_moments_vector(img):
-    """Mean, std, skewness của 3 kênh Lab (9 chiều). Lab tránh được vấn đề Hue quay vòng."""
-    lab = _region(cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2LAB)).reshape(-1, 3).astype(np.float64)
-    mean = lab.mean(axis=0)
-    std = lab.std(axis=0)
-    skew = np.cbrt(((lab - mean) ** 3).mean(axis=0))
-    return np.concatenate([mean, std, skew]).astype(np.float32)
-
-
-def _color_moments_one(rel):
-    return _color_moments_vector(_load(rel))
-
-
-def _lbp_vector(gray):
-    """Histogram LBP "uniform" của ảnh xám uint8, mỗi ô một histogram chuẩn hóa tổng = 1."""
-    # ===== [LBP] CÁCH 1: P=8, R=1, lưới 4x4 ô -> 160 chiều (ĐANG DÙNG) =====
-    ACTIVE["lbp"] = "p8r1_grid4x4"
-    P, R, grid = 8, 1, 4
-    # ===== [LBP] CÁCH 2: P=8, R=1, toàn ảnh -> 10 chiều (đang tắt) =====
-    # ACTIVE["lbp"] = "p8r1_global"
-    # P, R, grid = 8, 1, 1
-    # ===== [LBP] CÁCH 3: P=16, R=2, toàn ảnh -> 18 chiều (đang tắt) =====
-    # ACTIVE["lbp"] = "p16r2_global"
-    # P, R, grid = 16, 2, 1
-    # ===== hết [LBP] =====
-    lbp = local_binary_pattern(gray, P, R, method="uniform").astype(np.int64)
-    nb = P + 2
-    hs = [np.bincount(cell.ravel(), minlength=nb) / cell.size
-          for row in np.array_split(lbp, grid, axis=0) for cell in np.array_split(row, grid, axis=1)]
-    return np.concatenate(hs).astype(np.float32)
-
-
-def _lbp_one(rel):
-    return _lbp_vector(_gray(_load(rel)))
-
-
 def combine_features(parts):
     """Ghép các ma trận đặc trưng (cùng số dòng) thành một."""
     # ===== [COMBINE] CÁCH 1: L2-chuẩn hóa từng dòng của mỗi phần rồi nối (ĐANG DÙNG) =====
@@ -355,11 +345,11 @@ def combine_features(parts):
 # --------------------------------------------------------------------------- #
 # Điều phối
 # --------------------------------------------------------------------------- #
-_SIMPLE = {"hog": _hog_one, "color_hist": _color_hist_one, "color_moments": _color_moments_one, "lbp": _lbp_one}
+_SIMPLE = {"hog": _hog_one, "color_hist": _color_hist_one}
 
 
 def extract_simple(name, meta, cfg, n_jobs=None):
-    """Trích một trong các đặc trưng hog / color_hist / color_moments / lbp cho mọi ảnh trong meta.
+    """Trích một trong các đặc trưng hog / color_hist cho mọi ảnh trong meta.
 
     Trả về (X, thống kê). Dòng i của X ứng với dòng i của meta.
     """
@@ -369,20 +359,25 @@ def extract_simple(name, meta, cfg, n_jobs=None):
     return X, {"seconds": round(time.time() - t, 1)}
 
 
-def feature_summary(cfg):
-    """Bảng tóm tắt mọi đặc trưng đã lưu trong features_dir: số chiều, dung lượng, dòng toàn 0, cấu hình đã dùng."""
+def feature_summary(cfg, names=None):
+    """Bảng tóm tắt các đặc trưng đã lưu trong features_dir: số chiều, dung lượng, dòng toàn 0, cấu hình đã dùng.
+
+    names: chỉ lấy các đặc trưng này (vd list(TRADITIONAL), list(DEEP_MODELS)); bỏ trống = mọi đặc trưng.
+    """
     rows = []
     for fn in sorted(os.listdir(cfg["features_dir"])):
-        if not fn.endswith(".json"):
+        if not fn.endswith(".json") or (names is not None and fn[:-5] not in names):
             continue
         with open(os.path.join(cfg["features_dir"], fn), encoding="utf-8") as f:
             meta = json.load(f)
         X = load_features(meta["name"], cfg)
         rows.append({"đặc trưng": meta["name"], "số dòng": X.shape[0], "số chiều": X.shape[1],
                      "MB": round(X.nbytes / 1e6, 1), "dòng toàn 0": int((~X.any(axis=1)).sum()),
-                     "giây": meta.get("seconds"), "ảnh không có descriptor": meta.get("images_without_descriptors"),
-                     "resize": meta["extract"].get("resize")})
-    return pd.DataFrame(rows).set_index("đặc trưng")
+                     "giây": meta.get("seconds"),
+                     "cấu hình": ", ".join(f"{k}={meta['extract'][k]}" for k in _extract_keys(meta["name"])
+                                           if k in meta["extract"])})
+    df = pd.DataFrame(rows).set_index("đặc trưng")
+    return df if names is None else df.dropna(axis=1, how="all")
 
 
 def fill_active():
@@ -390,10 +385,9 @@ def fill_active():
     img = Image.new("RGB", (224, 224), (128, 128, 128))
     _hog_vector(img)
     _color_hist_vector(img)
-    _color_moments_vector(img)
-    _lbp_vector(_gray(img))
     _sift_descriptors(_gray(img))
     _resize(img, 8)
+    _fill_deep_active()
 
 
 # --------------------------------------------------------------------------- #
@@ -467,73 +461,193 @@ def show_sift_demo(cfg, rel, idx, X_bovw):
     return fig
 
 
-def show_color_hist_demo(cfg, examples):
-    """Mỗi ví dụ một hàng: ảnh + histogram HSV, mỗi cột tô bằng màu tâm của bin."""
+# =========================================================================== #
+# Deep (notebook 04): đặc trưng từ mạng pretrain ImageNet, đóng băng (không huấn luyện)
+# =========================================================================== #
+# Tên đặc trưng -> (kiến trúc torchvision, tên thuộc tính của head phân loại, số chiều đặc trưng)
+DEEP_MODELS = {
+    "resnet50": ("resnet50", "fc", 2048),               # đầu ra global average pooling
+    "efficientnet_b0": ("efficientnet_b0", "classifier", 1280),  # đầu ra global average pooling
+    "vit_b16": ("vit_b_16", "heads", 768),              # token [CLS] sau LayerNorm cuối
+}
+
+
+def _deep_weights(name):
+    """Tên bộ trọng số torchvision dùng cho từng mô hình."""
+    if name == "resnet50":
+        # ===== [RESNET_WEIGHTS] CÁCH 1: IMAGENET1K_V1 - công thức train gốc, top-1 ImageNet 76.1% (ĐANG DÙNG) =====
+        ACTIVE["resnet_weights"] = "IMAGENET1K_V1"
+        # ===== [RESNET_WEIGHTS] CÁCH 2: IMAGENET1K_V2 - công thức mới nhiều augmentation/regularization, top-1 80.9% (đang tắt) =====
+        # ACTIVE["resnet_weights"] = "IMAGENET1K_V2"
+        # ===== hết [RESNET_WEIGHTS] =====
+        return "ResNet50_Weights." + ACTIVE["resnet_weights"]
+    return {"efficientnet_b0": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+            "vit_b16": "ViT_B_16_Weights.IMAGENET1K_V1"}[name]
+
+
+def _deep_size():
+    """Cỡ ảnh đưa vào mạng."""
+    # ===== [DEEP_SIZE] CÁCH 1: 224 - đúng độ phân giải lúc pretrain (ĐANG DÙNG) =====
+    ACTIVE["deep_size"] = 224
+    # ===== [DEEP_SIZE] CÁCH 2: 128 - ablation độ phân giải thấp; ViT-B/16 không hỗ trợ nên bị bỏ qua (đang tắt) =====
+    # ACTIVE["deep_size"] = 128
+    # ===== hết [DEEP_SIZE] =====
+    return ACTIVE["deep_size"]
+
+
+def _deep_norm(X):
+    """Hậu xử lý ma trận đặc trưng deep trước khi lưu."""
+    # ===== [DEEP_NORM] CÁCH 1: lưu vector thô (ĐANG DÙNG) =====
+    ACTIVE["deep_norm"] = "raw"
+    # ===== [DEEP_NORM] CÁCH 2: L2-chuẩn hóa từng dòng (đang tắt) =====
+    # ACTIVE["deep_norm"] = "l2"
+    # X = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-12)
+    # ===== hết [DEEP_NORM] =====
+    return X
+
+
+def _fill_deep_active():
+    _deep_weights("resnet50")
+    _deep_size()
+    _deep_norm(np.zeros((1, 1), np.float32))
+
+
+def get_device():
+    """mps (Mac) -> cuda -> cpu."""
+    import torch
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def _to_tensor(img, cfg):
+    """PIL RGB -> tensor (3, H, W) chuẩn hóa mean/std ImageNet, đúng như phần cuối eval_tf của 02."""
+    import torch
+    x = torch.from_numpy(np.asarray(img, dtype=np.float32) / 255.0).permute(2, 0, 1)
+    mean = torch.tensor(cfg["prep"]["mean"]).view(3, 1, 1)
+    std = torch.tensor(cfg["prep"]["std"]).view(3, 1, 1)
+    return (x - mean) / std
+
+
+def _uint8_one(rel):
+    return np.asarray(_load(rel), dtype=np.uint8)
+
+
+def image_cache(meta, cfg, size, n_jobs=None):
+    """Mảng uint8 (N, size, size, 3) của mọi ảnh trong meta sau load_image, lưu ở artifacts/cache/ và mở bằng memmap.
+
+    Giải mã + resize ảnh chỉ làm MỘT lần (song song nhiều tiến trình như notebook 03), sau đó cả ba mạng
+    đọc thẳng từng batch từ đĩa. Cách này nhanh hơn DataLoader nhiều worker, vốn làm máy RAM ít bị swap.
+    Cache tự sinh lại nếu danh sách ảnh, cỡ ảnh hoặc phương án [RESIZE] thay đổi.
+    """
+    import hashlib
+    from tqdm.auto import tqdm
+    _resize(Image.new("RGB", (8, 8)), 8)             # điền ACTIVE["resize"]
+    cache_dir = os.path.join(ROOT, "artifacts", "cache")
+    os.makedirs(cache_dir, exist_ok=True)
+    base = os.path.join(cache_dir, f"images_{size}_{ACTIVE['resize']}")
+    key = {"n": len(meta), "size": size, "resize": ACTIVE["resize"],
+           "paths_sha1": hashlib.sha1("\n".join(meta["path"]).encode()).hexdigest()}
+    if os.path.exists(base + ".json") and os.path.exists(base + ".npy"):
+        with open(base + ".json", encoding="utf-8") as f:
+            if json.load(f) == key:
+                return np.load(base + ".npy", mmap_mode="r")
+    arr = np.lib.format.open_memmap(base + ".tmp.npy", mode="w+", dtype=np.uint8, shape=(len(meta), size, size, 3))
+    with ProcessPoolExecutor(n_jobs or os.cpu_count(), initializer=_init_worker,
+                             initargs=({**cfg, "img_size": size}, None)) as pool:
+        for i, a in enumerate(tqdm(pool.map(_uint8_one, meta["path"].tolist(), chunksize=32),
+                                   total=len(meta), desc=f"cache ảnh {size}px", unit="ảnh")):
+            arr[i] = a
+    arr.flush()
+    del arr
+    os.replace(base + ".tmp.npy", base + ".npy")
+    with open(base + ".json", "w", encoding="utf-8") as f:
+        json.dump(key, f, indent=1)
+    return np.load(base + ".npy", mmap_mode="r")
+
+
+def build_backbone(name, device=None):
+    """Nạp mạng pretrain, tách head phân loại. Trả về (backbone, head, weights).
+
+    backbone(x) -> vector đặc trưng; head(vector) -> logits 1000 lớp ImageNet (chỉ dùng để minh họa).
+    """
+    import torch
+    import torchvision
+    arch, head_attr, _ = DEEP_MODELS[name]
+    weights = torchvision.models.get_weight(_deep_weights(name))
+    model = torchvision.models.get_model(arch, weights=weights)
+    head = getattr(model, head_attr)
+    setattr(model, head_attr, torch.nn.Identity())
+    device = device or get_device()
+    return model.eval().to(device), head.eval().to(device), weights
+
+
+def extract_deep(name, meta, cfg, batch_size=64, device=None):
+    """Trích đặc trưng deep cho mọi ảnh trong meta (giữ thứ tự dòng), có thanh tiến trình.
+
+    Trả về (X, thống kê); X = None nếu cấu hình hiện tại không hỗ trợ mô hình này (ViT với ảnh khác 224).
+    """
+    import torch
+    from tqdm.auto import tqdm
+    _fill_deep_active()
+    size = _deep_size()
+    if name == "vit_b16" and size != 224:
+        return None, {"skipped": f"ViT-B/16 của torchvision chỉ nhận ảnh 224x224, đang đặt [DEEP_SIZE] = {size}"}
+    device = device or get_device()
+    torch.manual_seed(cfg["seed"])
+    imgs = image_cache(meta, cfg, size)
+    model, _, weights = build_backbone(name, device)
+    mean = torch.tensor(cfg["prep"]["mean"], device=device).view(1, 3, 1, 1)
+    std = torch.tensor(cfg["prep"]["std"], device=device).view(1, 3, 1, 1)
+    t = time.time()
+    out = []
+    with torch.inference_mode(), tqdm(total=len(imgs), desc=name, unit="ảnh") as bar:
+        for s in range(0, len(imgs), batch_size):
+            x = torch.from_numpy(np.ascontiguousarray(imgs[s:s + batch_size])).to(device)
+            x = (x.permute(0, 3, 1, 2).float() / 255.0 - mean) / std      # = ToTensor + Normalize của eval_tf
+            out.append(model(x).float().cpu().numpy())
+            bar.update(len(x))
+    X = _deep_norm(np.concatenate(out))
+    return X, {"seconds": round(time.time() - t, 1), "device": device, "weights": str(weights),
+               "input_size": size, "dims": int(X.shape[1]),
+               "preprocess": f"load_rgb -> cạnh ngắn {int(size * 256 / 224)} (bilinear) -> cắt giữa {size} "
+                             "-> chuẩn hóa mean/std ImageNet (eval_tf của 02)"}
+
+
+def run_deep(name, meta, cfg, **kw):
+    """Trích + kiểm tra + lưu một đặc trưng deep, in thống kê. Trả về X (None nếu bị bỏ qua)."""
+    X, st = extract_deep(name, meta, cfg, **kw)
+    if X is None:
+        print(f"BỎ QUA {name}: {st['skipped']}")
+        return None
+    print(name, check_features(X, meta), st)
+    save_features(name, X, cfg, st)
+    return X
+
+
+def show_deep_demo(cfg, rel, name, topk=5):
+    """Ảnh đầu vào (sau tiền xử lý) -> vector đặc trưng -> top-k lớp ImageNet khi gắn lại head gốc."""
     import matplotlib.pyplot as plt
-    fill_active()
-    bins = (8, 4, 4)                                   # khớp [COLOR_HIST] cách 1
-    centers = np.stack(np.meshgrid(*[(np.arange(b) + 0.5) / b for b in bins], indexing="ij"), -1).reshape(-1, 3)
-    hsv = np.stack([centers[:, 0] * 180, centers[:, 1] * 255, np.maximum(centers[:, 2], 0.25) * 255], -1)
-    rgb = cv2.cvtColor(hsv.astype(np.uint8)[None], cv2.COLOR_HSV2RGB)[0] / 255.0
-    fig, ax = plt.subplots(len(examples), 2, figsize=(13, 2.3 * len(examples)),
-                           gridspec_kw={"width_ratios": [1, 6]}, squeeze=False)
-    for r, (_, rel, lab) in enumerate(examples):
-        img = _load_cfg_image(cfg, rel)
-        h = _color_hist_vector(img)
-        ax[r][0].imshow(img); ax[r][0].set_title(lab, fontsize=9); ax[r][0].axis("off")
-        if ACTIVE["color_hist"] == "hsv3d_8x4x4":
-            ax[r][1].bar(range(len(h)), h, width=1.0, color=rgb, edgecolor="0.4", linewidth=0.3)
-        else:
-            ax[r][1].bar(range(len(h)), h, width=1.0)
-        ax[r][1].set_xlim(-1, len(h)); ax[r][1].set_ylabel("tỷ lệ pixel")
-    ax[-1][1].set_xlabel("bin (H chạy chậm nhất: 8 khoảng màu; trong mỗi khoảng là 4 S x 4 V)")
-    fig.suptitle(f"Histogram màu HSV ({ACTIVE['color_hist']}, vùng: {ACTIVE['color_region']})", fontsize=10)
+    import torch
+    _fill_deep_active()
+    size = 224 if name == "vit_b16" else _deep_size()
+    model, head, weights = build_backbone(name, "cpu")
+    img = load_image(rel, size)
+    with torch.inference_mode():
+        feat = model(_to_tensor(img, cfg)[None])
+        prob = head(feat).softmax(1)[0]
+    feat = feat[0].numpy()
+    p, i = prob.topk(topk)
+    cats = weights.meta["categories"]
+    fig, ax = plt.subplots(1, 3, figsize=(14, 3.4), gridspec_kw={"width_ratios": [1, 2.2, 1.4]})
+    ax[0].imshow(img); ax[0].set_title(f"Ảnh đầu vào {size}x{size}"); ax[0].axis("off")
+    ax[1].bar(range(len(feat)), feat, width=1.0, color="tab:blue")
+    ax[1].set_xlim(-1, len(feat))
+    ax[1].set_title(f"Vector đặc trưng {len(feat)} chiều (min {feat.min():.2f}, max {feat.max():.2f})")
+    ax[1].set_xlabel("chiều")
+    ax[2].barh(range(topk)[::-1], p.numpy(), color="tab:orange")
+    ax[2].set_yticks(range(topk)[::-1]); ax[2].set_yticklabels([cats[k] for k in i.tolist()], fontsize=8)
+    ax[2].set_xlim(0, 1); ax[2].set_title(f"Top-{topk} ImageNet (head gốc)")
+    fig.suptitle(f"{name} ({weights})", fontsize=10)
     fig.tight_layout()
     return fig
-
-
-def color_moments_by_class(X_cm, meta):
-    """Trung bình 9 color moments theo lớp (để thấy màu phân biệt lớp nào)."""
-    cols = [f"{s}_{c}" for s in ["mean", "std", "skew"] for c in ["L", "a", "b"]]
-    df = pd.DataFrame(X_cm.astype(np.float64), columns=cols)
-    df["lớp"] = meta["label"].values
-    return df.groupby("lớp")[cols].mean().round(1)
-
-
-def show_lbp_demo(cfg, rel):
-    """Ảnh xám -> ảnh mã LBP (kèm lưới ô) -> histogram LBP của vài ô."""
-    import matplotlib.pyplot as plt
-    fill_active()
-    P, R = (16, 2) if ACTIVE["lbp"].startswith("p16") else (8, 1)
-    grid = 4 if ACTIVE["lbp"].endswith("grid4x4") else 1
-    gray = _gray(_load_cfg_image(cfg, rel))
-    lbp = local_binary_pattern(gray, P, R, method="uniform")
-    vec = _lbp_vector(gray)
-    nb = P + 2
-    fig, ax = plt.subplots(1, 3, figsize=(14, 3.6), gridspec_kw={"width_ratios": [1, 1, 2]})
-    ax[0].imshow(gray, cmap="gray"); ax[0].set_title("Ảnh xám"); ax[0].axis("off")
-    ax[1].imshow(lbp, cmap="nipy_spectral", vmin=0, vmax=nb - 1); ax[1].axis("off")
-    ax[1].set_title(f"Mã LBP mỗi pixel (0..{nb - 1})")
-    for k in range(1, grid):
-        ax[1].axhline(k * gray.shape[0] / grid, color="white", lw=1)
-        ax[1].axvline(k * gray.shape[1] / grid, color="white", lw=1)
-    cells = [0, grid * grid // 2 + grid // 2] if grid > 1 else [0]
-    w = 0.8 / len(cells)
-    for n, c in enumerate(cells):
-        ax[2].bar(np.arange(nb) + n * w, vec[c * nb:(c + 1) * nb], width=w, label=f"ô {c}")
-    ax[2].set_xticks(range(nb))
-    ax[2].set_xticklabels([str(i) for i in range(P + 1)] + ["không\nuniform"], fontsize=8)
-    ax[2].set_xlabel("mã uniform = số bit 1 trong vòng lân cận (0 = điểm sáng, P = điểm tối/phẳng)")
-    ax[2].set_ylabel("tỷ lệ pixel"); ax[2].legend()
-    ax[2].set_title(f"Histogram LBP từng ô (P={P}, R={R}, lưới {grid}x{grid} -> {len(vec)} chiều)")
-    fig.tight_layout()
-    return fig
-
-
-def norm_table(named_parts):
-    """Độ dài (chuẩn L2) trung bình mỗi dòng của từng ma trận đặc trưng, trước khi ghép."""
-    return pd.DataFrame({name: {"số chiều": X.shape[1], "chuẩn L2 trung bình": float(np.linalg.norm(X, axis=1).mean())}
-                         for name, X in named_parts.items()}).T.round(3)
-
-
-# Deep
