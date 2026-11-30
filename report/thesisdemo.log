@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.23)  30 NOV 2026 14:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.23)  30 NOV 2026 15:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -610,7 +610,10 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 85.
 )
 \Hy@SectionHShift=\skip89
-) (./bkthesis.sty
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/xurl/xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+)
+(./bkthesis.sty
 Package: bkthesis 
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
@@ -956,7 +959,7 @@ Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
 )
 \thesmashminipage=\box77
 )
-LaTeX Font Info:    Trying to load font information for T5+ptm on input line 48
+LaTeX Font Info:    Trying to load font information for T5+ptm on input line 49
 .
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/vntex/t5ptm.fd
@@ -970,30 +973,30 @@ File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 (./thesisdemo.aux)
 \openout1 = `thesisdemo.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 48.
+Package hyperref Info: Link coloring OFF on input line 49.
  (./thesisdemo.out) (./thesisdemo.out)
 \@outlinefile=\write4
 \openout4 = `thesisdemo.out'.
@@ -1055,68 +1058,73 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<LogoBK.jpg, id=304, 207.77625pt x 208.78pt>
+<LogoBK.jpg, id=300, 207.77625pt x 208.78pt>
 File: LogoBK.jpg Graphic file (type jpg)
 <use LogoBK.jpg>
-Package pdftex.def Info: LogoBK.jpg  used on input line 49.
+Package pdftex.def Info: LogoBK.jpg  used on input line 50.
 (pdftex.def)             Requested size: 78.95578pt x 79.3372pt.
-LaTeX Font Info:    Calculating math sizes for size <15> on input line 49.
+LaTeX Font Info:    Calculating math sizes for size <15> on input line 50.
 LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line
- 49.
+ 50.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ztmcm.fd
 File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
 )
 LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line
- 49.
+ 50.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/omlztmcm.fd
 File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
 )
 LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line
- 49.
+ 50.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/omsztmcm.fd
 File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
 )
 LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line
- 49.
+ 50.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/omxztmcm.fd
 File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 4
-9.
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
+0.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <15> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11.10008> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9.00009> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
-LaTeX Font Info:    Calculating math sizes for size <18> on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
+LaTeX Font Info:    Calculating math sizes for size <18> on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <18> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <13.3201> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.80011> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
-LaTeX Font Info:    Calculating math sizes for size <13> on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
+LaTeX Font Info:    Calculating math sizes for size <13> on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <13> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9.62007> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.80008> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
-LaTeX Font Info:    Calculating math sizes for size <11.8> on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
+LaTeX Font Info:    Calculating math sizes for size <11.8> on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11.8> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8.73206> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.08006> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 49.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
+
+Overfull \hbox (0.95024pt too wide) in paragraph at lines 50--50
+[]|\T5/ptm/m/it/10.95 toan.nguyenminh204@hcmut.edu.vn|  
+ []
+
 
 
 [1
@@ -1134,51 +1142,47 @@ File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 
 ] (./thesisdemo.toc
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 3.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 2.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 3.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 2.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 3.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 2.
 
 
 [1
 
 
-])
+{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}])
 \tf@toc=\write5
 \openout5 = `thesisdemo.toc'.
 
 
 
-[2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 73.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 73.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 73.
-
-
-[3
-
-] (./Chương 1/Chương 1.tex
+[2] (./Chương 1/Chương 1.tex
 Ch\uhorn \ohorn ng 1.
-(./Chương 1/1.1 Giới thiệu bài toán.tex)
-(./Chương 1/1.2 Mục tiêu.tex
+(./Chương 1/1.1 Giới thiệu bài toán.tex
+<Chương 1/pic/waste_sorting.png, id=400, 451.6875pt x 301.125pt>
+File: Chương 1/pic/waste_sorting.png Graphic file (type png)
+<use Chương 1/pic/waste_sorting.png>
+Package pdftex.def Info: Chương 1/pic/waste_sorting.png  used on input line 1
+3.
+(pdftex.def)             Requested size: 386.98253pt x 257.98834pt.
+)
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.3 
-     [1
+l.12 
+      [1
 
 
-]
+] (./Chương 1/1.2 Mục tiêu.tex
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 5
 .
- (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )))
 (./Chương 2/Chương 2.tex
@@ -1189,20 +1193,21 @@ been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.7 \chapter
-            {Dữ liệu và phân tích khám phá dữ liệu} [2]
+            {Dữ liệu và phân tích khám phá dữ liệu} [2 <./Chương
+ 1/pic/waste_sorting.png>]
 Ch\uhorn \ohorn ng 2.
 (./Chương 2/2.1 Tổng quan bộ dữ liệu.tex
-<Chương 2/pic/samples.png, id=426, 783.4068pt x 1896.3648pt>
+<Chương 2/pic/samples.png, id=410, 783.4068pt x 1896.3648pt>
 File: Chương 2/pic/samples.png Graphic file (type png)
 <use Chương 2/pic/samples.png>
-Package pdftex.def Info: Chương 2/pic/samples.png  used on input line 9.
+Package pdftex.def Info: Chương 2/pic/samples.png  used on input line 12.
 (pdftex.def)             Requested size: 174.19092pt x 421.65771pt.
 )
 
 [3
 
 ] (./Chương 2/2.2 Chất lượng dữ liệu.tex
-<Chương 2/pic/label_fix.png, id=432, 599.841pt x 494.3268pt>
+<Chương 2/pic/label_fix.png, id=418, 599.841pt x 494.3268pt>
 File: Chương 2/pic/label_fix.png Graphic file (type png)
 <use Chương 2/pic/label_fix.png>
 Package pdftex.def Info: Chương 2/pic/label_fix.png  used on input line 7.
@@ -1210,16 +1215,22 @@ Package pdftex.def Info: Chương 2/pic/label_fix.png  used on input line 7.
 
 
 [4 <./Chương 2/pic/samples.png>]) (./Chương 2/2.3 Phân bố lớp.tex
-<Chương 2/pic/class_dist.png, id=439, 638.8668pt x 349.7868pt>
+<Chương 2/pic/class_dist.png, id=425, 638.8668pt x 349.7868pt>
 File: Chương 2/pic/class_dist.png Graphic file (type png)
 <use Chương 2/pic/class_dist.png>
 Package pdftex.def Info: Chương 2/pic/class_dist.png  used on input line 5.
 (pdftex.def)             Requested size: 386.9689pt x 211.86986pt.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 11.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 11.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 11.
 
 
 [5 <./Chương 2/pic/label_fix.png> <./Chương 2/pic/class_dist.png>])
 (./Chương 2/2.4 Kích thước ảnh và nguồn ảnh.tex
-<Chương 2/pic/image_size.png, id=448, 854.9541pt x 494.3268pt>
+<Chương 2/pic/image_size.png, id=434, 854.9541pt x 494.3268pt>
 File: Chương 2/pic/image_size.png Graphic file (type png)
 <use Chương 2/pic/image_size.png>
 Package pdftex.def Info: Chương 2/pic/image_size.png  used on input line 5.
@@ -1228,7 +1239,7 @@ Package pdftex.def Info: Chương 2/pic/image_size.png  used on input line 5.
 
 [6 <./Chương 2/pic/image_size.png>])
 (./Chương 2/2.5 Màu sắc và nền ảnh.tex
-<Chương 2/pic/brightness.png, id=458, 1000.2168pt x 349.7868pt>
+<Chương 2/pic/brightness.png, id=444, 1000.2168pt x 349.7868pt>
 File: Chương 2/pic/brightness.png Graphic file (type png)
 <use Chương 2/pic/brightness.png>
 Package pdftex.def Info: Chương 2/pic/brightness.png  used on input line 5.
@@ -1285,7 +1296,7 @@ Overfull \hbox (5.3517pt too wide) in paragraph at lines 6--7
 [12]
 Ch\uhorn \ohorn ng 4.
 (./Chương 4/4.1 Trích xuất đặc trưng.tex
-<Chương 4/pic/hog_demo.png, id=500, 909.8793pt x 244.2726pt>
+<Chương 4/pic/hog_demo.png, id=485, 909.8793pt x 244.2726pt>
 File: Chương 4/pic/hog_demo.png Graphic file (type png)
 <use Chương 4/pic/hog_demo.png>
 Package pdftex.def Info: Chương 4/pic/hog_demo.png  used on input line 15.
@@ -1295,12 +1306,12 @@ Package pdftex.def Info: Chương 4/pic/hog_demo.png  used on input line 15.
 [13
 
  <./Chương 4/pic/hog_demo.png>]
-<Chương 4/pic/sift_demo.png, id=516, 991.5444pt x 252.945pt>
+<Chương 4/pic/sift_demo.png, id=496, 991.5444pt x 252.945pt>
 File: Chương 4/pic/sift_demo.png Graphic file (type png)
 <use Chương 4/pic/sift_demo.png>
 Package pdftex.def Info: Chương 4/pic/sift_demo.png  used on input line 27.
 (pdftex.def)             Requested size: 409.71307pt x 104.51863pt.
-<Chương 4/pic/color_demo.png, id=517, 930.1149pt x 492.1587pt>
+<Chương 4/pic/color_demo.png, id=497, 930.1149pt x 492.1587pt>
 File: Chương 4/pic/color_demo.png Graphic file (type png)
 <use Chương 4/pic/color_demo.png>
 Package pdftex.def Info: Chương 4/pic/color_demo.png  used on input line 35.
@@ -1323,7 +1334,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 3.
 
-<Chương 4/pic/trad_cell07_out2.png, id=534, 742.775pt x 411.5375pt>
+<Chương 4/pic/trad_cell07_out2.png, id=514, 742.775pt x 411.5375pt>
 File: Chương 4/pic/trad_cell07_out2.png Graphic file (type png)
 <use Chương 4/pic/trad_cell07_out2.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell07_out2.png  used on input lin
@@ -1332,7 +1343,7 @@ e 9.
 
 
 [16]
-<Chương 4/pic/trad_cell08_out2.png, id=541, 742.775pt x 411.5375pt>
+<Chương 4/pic/trad_cell08_out2.png, id=521, 742.775pt x 411.5375pt>
 File: Chương 4/pic/trad_cell08_out2.png Graphic file (type png)
 <use Chương 4/pic/trad_cell08_out2.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell08_out2.png  used on input lin
@@ -1348,13 +1359,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 38--38
  []
 
 ) (./Chương 4/4.5 Tinh chỉnh trên HOG.tex
-<Chương 4/pic/trad_cell12_out2.png, id=549, 742.775pt x 411.5375pt>
+<Chương 4/pic/trad_cell12_out2.png, id=529, 742.775pt x 411.5375pt>
 File: Chương 4/pic/trad_cell12_out2.png Graphic file (type png)
 <use Chương 4/pic/trad_cell12_out2.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell12_out2.png  used on input lin
 e 6.
 (pdftex.def)             Requested size: 220.79366pt x 122.33188pt.
-<Chương 4/pic/trad_cell13_out2.png, id=550, 742.775pt x 411.5375pt>
+<Chương 4/pic/trad_cell13_out2.png, id=530, 742.775pt x 411.5375pt>
 File: Chương 4/pic/trad_cell13_out2.png Graphic file (type png)
 <use Chương 4/pic/trad_cell13_out2.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell13_out2.png  used on input lin
@@ -1365,7 +1376,7 @@ e 7.
 [18 <./Chương 4/pic/trad_cell12_out2.png (PNG copy)> <./Chương 4/pic/trad_c
 ell13_out2.png (PNG copy)>])
 (./Chương 4/4.6 So sánh sáu cấu hình và nhầm lẫn.tex
-<Chương 4/pic/trad_cell19_out3.png, id=561, 742.775pt x 451.6875pt>
+<Chương 4/pic/trad_cell19_out3.png, id=541, 742.775pt x 451.6875pt>
 File: Chương 4/pic/trad_cell19_out3.png Graphic file (type png)
 <use Chương 4/pic/trad_cell19_out3.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell19_out3.png  used on input lin
@@ -1374,19 +1385,19 @@ e 19.
 
 
 [19]
-<Chương 4/pic/trad_cell20_out1_panel1.png, id=568, 853.1875pt x 559.08875pt>
+<Chương 4/pic/trad_cell20_out1_panel1.png, id=548, 853.1875pt x 559.08875pt>
 File: Chương 4/pic/trad_cell20_out1_panel1.png Graphic file (type png)
 <use Chương 4/pic/trad_cell20_out1_panel1.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell20_out1_panel1.png  used on in
 put line 28.
 (pdftex.def)             Requested size: 236.72885pt x 155.12762pt.
-<Chương 4/pic/trad_cell20_out1_panel2.png, id=569, 636.3775pt x 499.8675pt>
+<Chương 4/pic/trad_cell20_out1_panel2.png, id=549, 636.3775pt x 499.8675pt>
 File: Chương 4/pic/trad_cell20_out1_panel2.png Graphic file (type png)
 <use Chương 4/pic/trad_cell20_out1_panel2.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell20_out1_panel2.png  used on in
 put line 33.
 (pdftex.def)             Requested size: 204.85844pt x 160.90665pt.
-<Chương 4/pic/trad_cell20_out3_panel1.png, id=571, 853.1875pt x 559.08875pt>
+<Chương 4/pic/trad_cell20_out3_panel1.png, id=551, 853.1875pt x 559.08875pt>
 File: Chương 4/pic/trad_cell20_out3_panel1.png Graphic file (type png)
 <use Chương 4/pic/trad_cell20_out3_panel1.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell20_out3_panel1.png  used on in
@@ -1407,7 +1418,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00043pt
 (hyperref)                removed on input line 3.
 
-<Chương 4/pic/trad_cell24_out3_panel1.png, id=580, 567.11874pt x 411.5375pt>
+<Chương 4/pic/trad_cell24_out3_panel1.png, id=559, 567.11874pt x 411.5375pt>
 File: Chương 4/pic/trad_cell24_out3_panel1.png Graphic file (type png)
 <use Chương 4/pic/trad_cell24_out3_panel1.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell24_out3_panel1.png  used on in
@@ -1416,7 +1427,7 @@ put line 7.
 
 
 [21 <./Chương 4/pic/trad_cell20_out3_panel1.png (PNG copy)>]
-<Chương 4/pic/trad_cell28_out2.png, id=585, 742.775pt x 411.5375pt>
+<Chương 4/pic/trad_cell28_out2.png, id=565, 742.775pt x 411.5375pt>
 File: Chương 4/pic/trad_cell28_out2.png Graphic file (type png)
 <use Chương 4/pic/trad_cell28_out2.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell28_out2.png  used on input lin
@@ -1426,7 +1437,7 @@ e 15.
 
 [22 <./Chương 4/pic/trad_cell24_out3_panel1.png (PNG copy)> <./Chương 4/pic
 /trad_cell28_out2.png (PNG copy)>]
-<Chương 4/pic/trad_cell25_out3_panel1.png, id=594, 573.14125pt x 411.5375pt>
+<Chương 4/pic/trad_cell25_out3_panel1.png, id=573, 573.14125pt x 411.5375pt>
 File: Chương 4/pic/trad_cell25_out3_panel1.png Graphic file (type png)
 <use Chương 4/pic/trad_cell25_out3_panel1.png>
 Package pdftex.def Info: Chương 4/pic/trad_cell25_out3_panel1.png  used on in
@@ -1446,13 +1457,13 @@ Ch\uhorn \ohorn ng 5.
 [25
 
 ]
-<Chương 5/pic/resnet_demo.png, id=613, 991.5444pt x 244.2726pt>
+<Chương 5/pic/resnet_demo.png, id=592, 991.5444pt x 244.2726pt>
 File: Chương 5/pic/resnet_demo.png Graphic file (type png)
 <use Chương 5/pic/resnet_demo.png>
 Package pdftex.def Info: Chương 5/pic/resnet_demo.png  used on input line 12.
 
 (pdftex.def)             Requested size: 409.71307pt x 100.93513pt.
-<Chương 5/pic/effnet_demo.png, id=615, 990.099pt x 244.2726pt>
+<Chương 5/pic/effnet_demo.png, id=593, 990.099pt x 244.2726pt>
 File: Chương 5/pic/effnet_demo.png Graphic file (type png)
 <use Chương 5/pic/effnet_demo.png>
 Package pdftex.def Info: Chương 5/pic/effnet_demo.png  used on input line 20.
@@ -1461,14 +1472,14 @@ Package pdftex.def Info: Chương 5/pic/effnet_demo.png  used on input line 20.
 
 
 [26 <./Chương 5/pic/resnet_demo.png> <./Chương 5/pic/effnet_demo.png>]
-<Chương 5/pic/vit_demo.png, id=629, 990.099pt x 244.2726pt>
+<Chương 5/pic/vit_demo.png, id=602, 990.099pt x 244.2726pt>
 File: Chương 5/pic/vit_demo.png Graphic file (type png)
 <use Chương 5/pic/vit_demo.png>
 Package pdftex.def Info: Chương 5/pic/vit_demo.png  used on input line 28.
 (pdftex.def)             Requested size: 409.70503pt x 101.0805pt.
 )
 (./Chương 5/5.4 Chín tổ hợp học sâu.tex
-<Chương 5/pic/deep_cell11_out0.png, id=630, 877.2775pt x 507.8975pt>
+<Chương 5/pic/deep_cell11_out0.png, id=603, 877.2775pt x 507.8975pt>
 File: Chương 5/pic/deep_cell11_out0.png Graphic file (type png)
 <use Chương 5/pic/deep_cell11_out0.png>
 Package pdftex.def Info: Chương 5/pic/deep_cell11_out0.png  used on input lin
@@ -1478,7 +1489,7 @@ e 17.
 
 [27 <./Chương 5/pic/vit_demo.png>])
 (./Chương 5/5.5 Sau điều chỉnh siêu tham số.tex
-<Chương 5/pic/deep_cell16_out0.png, id=638, 847.165pt x 416.55624pt>
+<Chương 5/pic/deep_cell16_out0.png, id=612, 847.165pt x 416.55624pt>
 File: Chương 5/pic/deep_cell16_out0.png Graphic file (type png)
 <use Chương 5/pic/deep_cell16_out0.png>
 Package pdftex.def Info: Chương 5/pic/deep_cell16_out0.png  used on input lin
@@ -1488,13 +1499,13 @@ e 15.
 
 [28 <./Chương 5/pic/deep_cell11_out0.png (PNG copy)>])
 (./Chương 5/5.6 Phân tích lỗi OOF.tex
-<Chương 5/pic/deep_cell22_out0_panel1.png, id=645, 679.53876pt x 692.5875pt>
+<Chương 5/pic/deep_cell22_out0_panel1.png, id=619, 679.53876pt x 692.5875pt>
 File: Chương 5/pic/deep_cell22_out0_panel1.png Graphic file (type png)
 <use Chương 5/pic/deep_cell22_out0_panel1.png>
 Package pdftex.def Info: Chương 5/pic/deep_cell22_out0_panel1.png  used on in
 put line 9.
 (pdftex.def)             Requested size: 204.85844pt x 208.79237pt.
-<Chương 5/pic/deep_cell22_out0_panel2.png, id=646, 823.075pt x 692.5875pt>
+<Chương 5/pic/deep_cell22_out0_panel2.png, id=620, 823.075pt x 692.5875pt>
 File: Chương 5/pic/deep_cell22_out0_panel2.png Graphic file (type png)
 <use Chương 5/pic/deep_cell22_out0_panel2.png>
 Package pdftex.def Info: Chương 5/pic/deep_cell22_out0_panel2.png  used on in
@@ -1503,7 +1514,7 @@ put line 14.
 
 
 [29 <./Chương 5/pic/deep_cell16_out0.png (PNG copy)>]
-<Chương 5/pic/deep_cell23_out0.png, id=653, 867.24pt x 526.96875pt>
+<Chương 5/pic/deep_cell23_out0.png, id=627, 867.24pt x 526.96875pt>
 File: Chương 5/pic/deep_cell23_out0.png Graphic file (type png)
 <use Chương 5/pic/deep_cell23_out0.png>
 Package pdftex.def Info: Chương 5/pic/deep_cell23_out0.png  used on input lin
@@ -1514,7 +1525,7 @@ e 24.
 [30 <./Chương 5/pic/deep_cell22_out0_panel1.png (PNG copy)> <./Chương 5/pic
 /deep_cell22_out0_panel2.png (PNG copy)> <./Chương 5/pic/deep_cell23_out0.png
  (PNG copy)>]) (./Chương 5/5.7 PCA trên ViT-B16.tex
-<Chương 5/pic/deep_cell29_out0.png, id=662, 1215.54124pt x 613.29124pt>
+<Chương 5/pic/deep_cell29_out0.png, id=636, 1215.54124pt x 613.29124pt>
 File: Chương 5/pic/deep_cell29_out0.png Graphic file (type png)
 <use Chương 5/pic/deep_cell29_out0.png>
 Package pdftex.def Info: Chương 5/pic/deep_cell29_out0.png  used on input lin
@@ -1528,7 +1539,7 @@ e 20.
 [32 <./Chương 5/pic/deep_cell29_out0.png (PNG copy)>]
 Ch\uhorn \ohorn ng 6.
 (./Chương 6/6.1 Đối chiếu hai hướng phân loại.tex
-<Chương 6/pic/comparison_selected.png, id=679, 650.43pt x 361.35pt>
+<Chương 6/pic/comparison_selected.png, id=652, 650.43pt x 361.35pt>
 File: Chương 6/pic/comparison_selected.png Graphic file (type png)
 <use Chương 6/pic/comparison_selected.png>
 Package pdftex.def Info: Chương 6/pic/comparison_selected.png  used on input 
@@ -1550,7 +1561,7 @@ Overfull \hbox (17.13063pt too wide) in paragraph at lines 35--36
 (./Chương 6/6.2 Độ tin cậy và giới hạn.tex)
 
 [35] (./Chương 6/6.3 Đánh giá trên final test.tex
-<Chương 6/pic/final_test.png, id=697, 643.203pt x 276.7941pt>
+<Chương 6/pic/final_test.png, id=671, 643.203pt x 276.7941pt>
 File: Chương 6/pic/final_test.png Graphic file (type png)
 <use Chương 6/pic/final_test.png>
 Package pdftex.def Info: Chương 6/pic/final_test.png  used on input line 31.
@@ -1578,28 +1589,45 @@ ptm/m/n/10.95 , \T5/cmtt/m/n/10.95 plastic\T5/ptm/m/n/10.95 , \T5/cmtt/m/n/10.9
 
 [38
 
-])
+]
+<Chương 7/pic/app_home.png, id=691, 1445.4pt x 903.375pt>
+File: Chương 7/pic/app_home.png Graphic file (type png)
+<use Chương 7/pic/app_home.png>
+Package pdftex.def Info: Chương 7/pic/app_home.png  used on input line 22.
+(pdftex.def)             Requested size: 386.95497pt x 241.84685pt.
+<Chương 7/pic/app_image_result.png, id=692, 1445.4pt x 903.375pt>
+File: Chương 7/pic/app_image_result.png Graphic file (type png)
+<use Chương 7/pic/app_image_result.png>
+Package pdftex.def Info: Chương 7/pic/app_image_result.png  used on input lin
+e 29.
+(pdftex.def)             Requested size: 386.95497pt x 241.84685pt.
 
-[39] (./Chương 7/7.3 Hạn chế.tex)
-(./Chương 7/7.4 Hướng phát triển.tex)) (./thesisdemo.bbl
 
-[40])
+[39 <./Chương 7/pic/app_home.png>]
+<Chương 7/pic/app_webcam_result.png, id=703, 1445.4pt x 903.375pt>
+File: Chương 7/pic/app_webcam_result.png Graphic file (type png)
+<use Chương 7/pic/app_webcam_result.png>
+Package pdftex.def Info: Chương 7/pic/app_webcam_result.png  used on input li
+ne 36.
+(pdftex.def)             Requested size: 386.95497pt x 241.84685pt.
+) (./Chương 7/7.3 Hạn chế.tex
 
-[41
+[40 <./Chương 7/pic/app_image_result.png> <./Chương 7/pic/app_webcam_result
+.png>]) (./Chương 7/7.4 Hướng phát triển.tex))
 
-] (./thesisdemo.aux)
+[41] (./thesisdemo.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `thesisdemo.out' has not changed.
-(rerunfilecheck)             Checksum: AE64CFA0D13A3436CA3FFC36BF174CFE;17385.
+(rerunfilecheck)             Checksum: 0B76CCD826B84D558B078E585315B6ED;17224.
  ) 
 Here is how much of TeX's memory you used:
- 25807 strings out of 473190
- 480957 string characters out of 5715799
- 836348 words of memory out of 5000000
- 48268 multiletter control sequences out of 15000+600000
+ 25822 strings out of 473190
+ 481819 string characters out of 5715799
+ 836633 words of memory out of 5000000
+ 48295 multiletter control sequences out of 15000+600000
  697069 words of font info for 257 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,14n,105p,1198b,538s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1615,10 +1643,10 @@ ype1/vntex/urwvn/utmr8v.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw
 /times/utmri8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/vntex/urwvn/
 utmri8v.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/vntex/vnr/vntt10.pf
 b></usr/local/texlive/2025/texmf-dist/fonts/type1/vntex/vnr/vntt12.pfb>
-Output written on thesisdemo.pdf (46 pages, 5446245 bytes).
+Output written on thesisdemo.pdf (45 pages, 8784692 bytes).
 PDF statistics:
- 838 PDF objects out of 1000 (max. 8388607)
- 712 compressed objects within 8 object streams
- 191 named destinations out of 1000 (max. 500000)
- 760 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 813 PDF objects out of 1000 (max. 8388607)
+ 682 compressed objects within 7 object streams
+ 178 named destinations out of 1000 (max. 500000)
+ 772 words of extra memory for PDF output out of 10000 (max. 10000000)
 

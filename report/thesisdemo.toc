@@ -1,4 +1,3 @@
-\contentsline {chapter}{Phân công công việc}{iii}{chapter*.2}%
 \contentsline {chapter}{\numberline {1}Giới thiệu đề tài}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Giới thiệu bài toán phân loại rác tại nguồn}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Mục tiêu của bài tập lớn}{2}{section.1.2}%
@@ -71,4 +70,4 @@
 \contentsline {section}{\numberline {7.1}Kết luận}{38}{section.7.1}%
 \contentsline {section}{\numberline {7.2}Ứng dụng}{38}{section.7.2}%
 \contentsline {section}{\numberline {7.3}Hạn chế}{40}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Hướng phát triển}{40}{section.7.4}%
+\contentsline {section}{\numberline {7.4}Hướng phát triển}{41}{section.7.4}%

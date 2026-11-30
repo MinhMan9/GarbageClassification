@@ -21,26 +21,27 @@
 \usepackage{tabularx}
 \usepackage{subcaption}
 \usepackage{hyperref}
+\usepackage{xurl}
 
 \usepackage{bkthesis}
 
 % TODO: cập nhật tên môn học, danh sách thành viên, giảng viên, lớp, nhóm, thời gian
 \crname{BÁO CÁO BÀI TẬP LỚN
 
-MÔN HỌC MÁY}
+MÔN LẬP TRÌNH CHO TRÍ TUỆ NHÂN TẠO VÀ KHOA HỌC DỮ LIỆU (CO3135)}
 \title{Phân loại rác thải tại nguồn từ ảnh}
 \csmembers{
-T & 20 & \textit{\small 2@hcmut.edu.vn} \\\hline
-L & 2 & \textit{\small @hcmut.edu.vn}\\\hline
-N & 23 & \textit{\small 020705@hcmut.edu.vn}\\\hline
-N & 23 & \textit{\small @hcmut.edu.vn} \\\hline
-L & 221 & \\
+Nguyễn Minh Toàn & 2213533 & \textit{\small toan.nguyenminh204@hcmut.edu.vn} \\\hline
+Lê Minh Mẫn & 2312040 & \textit{\small man.le9905@hcmut.edu.vn} \\\hline
+Nguyễn Thành Trình & 2313640 & \textit{\small trinh.nguyen020705@hcmut.edu.vn} \\\hline
+Phạm Lê Trường Kiên & 2411764 & \textit{\small kien.phamlk258106@hcmut.edu.vn} \\\hline
+Hoàng Thị Thạnh & 2413219 & \textit{\small thanh.hoangthi811@hcmut.edu.vn} \\
 }
 
 \csCouncil{Khoa học máy tính}
-\csSupervise{T}
+\csSupervise{ThS. Trần Huy}
 \csClass{L01}
-\csGroup{10}
+\csGroup{9}
 \csReviewer{}
 \cttime{11/2026}
 \thesislayout
@@ -50,11 +51,10 @@ L & 221 & \\
 
 \thispagestyle{empty}
 \vspace*{\fill}
-% TODO: cập nhật link GitHub của nhóm
 \begin{center}
     \textbf{GitHub Repository:} \\[0.3cm]
-    \href{https://github.com}
-         {\texttt{https://github.com}}
+    \href{https://github.com/MinhMan9/GarbageClassification}
+         {\texttt{https://github.com/MinhMan9/GarbageClassification}}
 \end{center}
 \vspace*{\fill}
 \newpage
@@ -62,30 +62,6 @@ L & 221 & \\
 \frontmatter
 
 \tableofcontents
-
-\chapter*{Phân công công việc}
-\addcontentsline{toc}{chapter}{Phân công công việc}
-% TODO: cập nhật bảng phân công theo nhóm hiện tại
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{|p{3.2cm}|p{1.8cm}|p{7.2cm}|p{1.8cm}|}
-\hline
-\textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nội dung phụ trách} & \textbf{Tỷ lệ đóng góp} \\
-\hline
-T & 20 & Pipeline học máy truyền thống và viết báo cáo. & 100\% \\
-\hline
-L & 23 & Pipeline học sâu và viết báo cáo. & 100\% \\
-\hline
-N & 23 & Pipeline học sâu và viết báo cáo. & 100\% \\
-\hline
-N & 23 & EDA và viết báo cáo. & 100\% \\
-\hline
-L & 22 & Tiền xử lý dữ liệu và viết báo cáo. & 100\% \\
-\hline
-\end{tabular}
-\end{table}
 
 \mainmatter
 
@@ -101,7 +77,5 @@ L & 22 & Tiền xử lý dữ liệu và viết báo cáo. & 100\% \\
 \input{Chương 6/Chương 6.tex}
 \input{Chương 7/Chương 7.tex}
 
-\bibliographystyle{plain}
-\bibliography{refs}
 
 \end{document}

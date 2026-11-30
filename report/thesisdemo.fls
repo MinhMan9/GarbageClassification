@@ -131,6 +131,8 @@ INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/xurl/xurl.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/xurl/xurl.sty
 INPUT ./bkthesis.sty
 INPUT bkthesis.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
@@ -445,38 +447,12 @@ INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam1
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
-OUTPUT thesisdemo.toc
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/zptmcm7m.vf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/psyro.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmri8r.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmr8v.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7m.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7m.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7m.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7y.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7y.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7y.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7v.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7v.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7v.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmri7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmri7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmri7t.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
-INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmb8v.tfm
+OUTPUT thesisdemo.toc
 INPUT ./Chương 1/Chương 1.tex
 INPUT ./Chương 1/Chương 1.tex
 INPUT Chương 1/Chương 1.tex
@@ -485,6 +461,10 @@ INPUT ./Chương 1/1.1 Giới thiệu bài toán.tex
 INPUT Chương 1/1.1 Giới thiệu bài toán.tex
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmr8v.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmb8v.tfm
+INPUT ./Chương 1/pic/waste_sorting.png
+INPUT ./Chương 1/pic/waste_sorting.png
+INPUT ./Chương 1/pic/waste_sorting.png
+INPUT ./Chương 1/pic/waste_sorting.png
 INPUT ./Chương 1/1.2 Mục tiêu.tex
 INPUT ./Chương 1/1.2 Mục tiêu.tex
 INPUT Chương 1/1.2 Mục tiêu.tex
@@ -522,6 +502,31 @@ INPUT ./Chương 2/pic/class_dist.png
 INPUT ./Chương 2/pic/class_dist.png
 INPUT ./Chương 2/pic/class_dist.png
 INPUT ./Chương 2/pic/class_dist.png
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmr8v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7m.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7m.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7m.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7y.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7y.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7y.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/zptmcm7v.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmri7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmri7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmri7t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/vnr/vntt10.tfm
 INPUT ./Chương 2/2.4 Kích thước ảnh và nguồn ảnh.tex
 INPUT ./Chương 2/2.4 Kích thước ảnh và nguồn ảnh.tex
@@ -664,6 +669,7 @@ INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmr8v.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/vnr/vntt8.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmr8v.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/vnr/vntt8.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/vntex/urwvn/utmb8v.tfm
 INPUT ./Chương 4/4.5 Tinh chỉnh trên HOG.tex
 INPUT ./Chương 4/4.5 Tinh chỉnh trên HOG.tex
 INPUT Chương 4/4.5 Tinh chỉnh trên HOG.tex
@@ -829,15 +835,24 @@ INPUT Chương 7/7.1 Kết luận.tex
 INPUT ./Chương 7/7.2 Ứng dụng.tex
 INPUT ./Chương 7/7.2 Ứng dụng.tex
 INPUT Chương 7/7.2 Ứng dụng.tex
+INPUT ./Chương 7/pic/app_home.png
+INPUT ./Chương 7/pic/app_home.png
+INPUT ./Chương 7/pic/app_home.png
+INPUT ./Chương 7/pic/app_home.png
+INPUT ./Chương 7/pic/app_image_result.png
+INPUT ./Chương 7/pic/app_image_result.png
+INPUT ./Chương 7/pic/app_image_result.png
+INPUT ./Chương 7/pic/app_image_result.png
+INPUT ./Chương 7/pic/app_webcam_result.png
+INPUT ./Chương 7/pic/app_webcam_result.png
+INPUT ./Chương 7/pic/app_webcam_result.png
+INPUT ./Chương 7/pic/app_webcam_result.png
 INPUT ./Chương 7/7.3 Hạn chế.tex
 INPUT ./Chương 7/7.3 Hạn chế.tex
 INPUT Chương 7/7.3 Hạn chế.tex
 INPUT ./Chương 7/7.4 Hướng phát triển.tex
 INPUT ./Chương 7/7.4 Hướng phát triển.tex
 INPUT Chương 7/7.4 Hướng phát triển.tex
-INPUT ./thesisdemo.bbl
-INPUT ./thesisdemo.bbl
-INPUT thesisdemo.bbl
 INPUT thesisdemo.aux
 INPUT ./thesisdemo.out
 INPUT ./thesisdemo.out

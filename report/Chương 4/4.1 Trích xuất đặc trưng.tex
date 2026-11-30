@@ -2,7 +2,7 @@
 Mỗi ảnh được đưa về $224\times224$ rồi biến đổi thành một vector có độ dài cố định.
 
 \subsection{Histogram of Oriented Gradients (HOG)}
-HOG \cite{dalal2005hog} mô tả hình dạng vật thể thông qua hướng của các cạnh trên một lưới ô cố định. Các bước thực hiện:
+HOG mô tả hình dạng vật thể thông qua hướng của các cạnh trên một lưới ô cố định. Các bước thực hiện:
 \begin{enumerate}
     \item Chuyển ảnh sang ảnh xám và đưa về $128\times128$.
     \item Tại mỗi pixel, tính gradient $g_x, g_y$, từ đó có độ lớn $\sqrt{g_x^2+g_y^2}$ và hướng $\arctan(g_y/g_x)$ trong khoảng $0^\circ$--$180^\circ$.
@@ -17,7 +17,7 @@ Vector đặc trưng có $15\times15\times(2\times2\times9) = 8100$ chiều. HOG
 \end{figure}
 
 \subsection{SIFT và Bag of Visual Words}
-Phương pháp gồm hai tầng: SIFT \cite{lowe2004sift} mô tả từng vùng nhỏ của ảnh, Bag of Visual Words (BoVW) \cite{csurka2004bovw} gom các mô tả đó thành một vector cho cả ảnh.
+Phương pháp gồm hai tầng: SIFT mô tả từng vùng nhỏ của ảnh, Bag of Visual Words (BoVW) gom các mô tả đó thành một vector cho cả ảnh.
 
 \textbf{SIFT.} Vùng quanh mỗi điểm được chia thành $4\times4$ ô con, mỗi ô lập histogram 8 hướng gradient, tạo descriptor $4\times4\times8 = 128$ chiều. Đề tài dùng dense SIFT: điểm đặt đều trên lưới bước 8 pixel, được $27\times27 = 729$ điểm mỗi ảnh. Descriptor được chuẩn hóa theo RootSIFT: chia cho tổng rồi lấy căn bậc hai từng phần tử.
 
