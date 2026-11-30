@@ -1,9 +1,10 @@
 \section{Hạn chế}
 \begin{itemize}
     \item Dữ liệu không phải ảnh rác thu thập tại Việt Nam; kích thước và nền ảnh liên hệ với nhãn nên mô hình có thể học tắt.
-    \item Chỉ loại ảnh trùng hoàn toàn bằng MD5, chưa kiểm tra ảnh gần trùng.
-    \item Từ điển BoVW được học trước khi cross-validation nên có rò rỉ nhẹ ở bước này; hai hướng chưa thống nhất về trọng số lớp và cách chọn siêu tham số.
+    \item Chỉ loại tệp ảnh trùng theo MD5, chưa kiểm tra ảnh gần trùng.
+    \item Từ điển BoVW được học trước cross-validation nên có rò rỉ dữ liệu ở bước này; mức ảnh hưởng chưa được định lượng. Hai hướng khác nhau về trọng số lớp và cách chọn siêu tham số.
     \item Cấu hình EfficientNet-B0 trên final test chưa được điều chỉnh siêu tham số.
+    \item Chưa khảo sát độc lập ảnh hưởng của kích thước đầu vào và chuẩn hóa L2 đối với các vector đặc trưng học sâu; chưa đo chi phí toàn bộ pipeline trên cùng phần cứng.
     \item Ứng dụng chưa được đánh giá trên ảnh tự chụp; ảnh không thuộc 12 lớp vẫn bị gán vào một lớp.
     \item Ngưỡng 60\% được chọn theo kinh nghiệm, xác suất chưa được kiểm tra hiệu chỉnh.
     \item Quy tắc ánh xạ chưa được đối chiếu từng loại với hướng dẫn kỹ thuật; chưa xét rác bẩn hoặc gồm nhiều vật liệu.

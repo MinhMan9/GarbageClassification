@@ -1,15 +1,15 @@
 \section{Trích xuất đặc trưng}
-Mỗi ảnh được đưa về $224\times224$ rồi biến đổi thành một vector có độ dài cố định.
+Mỗi ảnh được cắt giữa về $224\times224$, sau đó trích xuất vector đặc trưng có độ dài cố định; riêng HOG sử dụng ảnh $128\times128$.
 
 \subsection{Histogram of Oriented Gradients (HOG)}
-HOG~\cite{dalal2005hog} mô tả hình dạng vật thể thông qua hướng của các cạnh trên một lưới ô cố định. Các bước thực hiện:
+HOG biểu diễn hình dạng cục bộ thông qua phân bố hướng gradient trên một lưới ô cố định~\cite{dalal2005hog}. Các bước thực hiện:
 \begin{enumerate}
     \item Chuyển ảnh sang ảnh xám và đưa về $128\times128$.
-    \item Tại mỗi pixel, tính gradient $g_x, g_y$, từ đó có độ lớn $\sqrt{g_x^2+g_y^2}$ và hướng $\arctan(g_y/g_x)$ trong khoảng $0^\circ$--$180^\circ$.
+    \item Tại mỗi pixel, tính gradient $g_x, g_y$, từ đó có độ lớn $\sqrt{g_x^2+g_y^2}$ và hướng không dấu $\theta=\mathrm{atan2}(g_y,g_x) \bmod \pi$, thuộc $[0,\pi)$; pixel có gradient bằng 0 không đóng góp độ lớn vào histogram.
     \item Chia ảnh thành $16\times16$ ô kích thước $8\times8$ pixel; mỗi ô lập histogram 9 hướng, trọng số là độ lớn gradient.
     \item Gom khối $2\times2$ ô (trượt từng ô) và chuẩn hóa L2-Hys trong mỗi khối.
 \end{enumerate}
-Vector đặc trưng có $15\times15\times(2\times2\times9) = 8100$ chiều. HOG mô tả tốt đường viền nhưng không có thông tin màu và nhạy khi vật bị dịch, xoay hoặc đổi tỷ lệ.
+Vector đặc trưng có $15\times15\times(2\times2\times9) = 8100$ chiều. HOG trên ảnh xám không sử dụng trực tiếp thông tin màu và có thể nhạy với sự thay đổi vị trí, góc xoay hoặc tỷ lệ của vật.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 4/pic/hog_demo.png}
@@ -17,11 +17,11 @@ Vector đặc trưng có $15\times15\times(2\times2\times9) = 8100$ chiều. HOG
 \end{figure}
 
 \subsection{SIFT và Bag of Visual Words}
-Phương pháp gồm hai tầng: SIFT mô tả từng vùng nhỏ của ảnh, Bag of Visual Words (BoVW) gom các mô tả đó thành một vector cho cả ảnh.
+Phương pháp gồm hai tầng: SIFT mô tả từng vùng nhỏ của ảnh~\cite{lowe2004sift}, Bag of Visual Words (BoVW) gom các mô tả đó thành một vector cho cả ảnh~\cite{csurka2004bovw}.
 
-\textbf{SIFT~\cite{lowe2004sift}.} Vùng quanh mỗi điểm được chia thành $4\times4$ ô con, mỗi ô lập histogram 8 hướng gradient, tạo descriptor $4\times4\times8 = 128$ chiều. Đề tài dùng dense SIFT: điểm đặt đều trên lưới bước 8 pixel, được $27\times27 = 729$ điểm mỗi ảnh. Descriptor được chuẩn hóa theo RootSIFT: chia cho tổng rồi lấy căn bậc hai từng phần tử.
+\textbf{SIFT.} Vùng quanh mỗi điểm được chia thành $4\times4$ ô con, mỗi ô lập histogram 8 hướng gradient, tạo descriptor $4\times4\times8 = 128$ chiều. Đề tài dùng dense SIFT: điểm đặt đều trên lưới bước 8 pixel với kích thước keypoint 16 pixel, tạo $27\times27 = 729$ điểm lưới mỗi ảnh. Descriptor được chuẩn hóa theo RootSIFT~\cite{arandjelovic2012rootsift}: với descriptor $d$, phần tử thứ $j$ được biến đổi thành $\sqrt{d_j/(\sum_{\ell=1}^{128}d_\ell+10^{-7})}$.
 
-\textbf{BoVW~\cite{csurka2004bovw}.} Lấy ngẫu nhiên 50 descriptor từ mỗi ảnh train (khoảng 510\,000 descriptor) và phân cụm KMeans với $k=500$; mỗi tâm cụm là một từ thị giác. Mỗi descriptor của ảnh được gán vào từ gần nhất, sau đó đếm tần suất và chuẩn hóa tổng bằng 1, được vector 500 chiều. BoVW bỏ qua vị trí nên ít nhạy với dịch chuyển hơn HOG, đổi lại mất thông tin bố cục.
+\textbf{BoVW.} Lấy mẫu ngẫu nhiên không lặp tối đa 50 descriptor từ mỗi ảnh train ban đầu (khoảng 508\,000 descriptor nếu đủ 50 descriptor mỗi ảnh) và phân cụm bằng \texttt{MiniBatchKMeans} với $k=500$; mỗi tâm cụm là một từ thị giác. Mỗi descriptor được gán vào tâm cụm gần nhất theo khoảng cách Euclid; histogram đếm số descriptor của từng cụm rồi chia cho tổng số descriptor của ảnh, thu được vector 500 chiều. BoVW không lưu trực tiếp vị trí của descriptor, nên mất thông tin bố cục và có thể ít nhạy hơn với dịch chuyển.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 4/pic/sift_demo.png}
@@ -29,7 +29,7 @@ Phương pháp gồm hai tầng: SIFT mô tả từng vùng nhỏ của ảnh, B
 \end{figure}
 
 \subsection{Histogram màu HSV và đặc trưng ghép HOG + màu}
-Không gian HSV tách sắc màu (H), độ bão hòa (S) và độ sáng (V), nên thuận lợi hơn RGB khi ánh sáng thay đổi. Không gian màu được chia thành $8\times4\times4 = 128$ ô; đặc trưng là tỷ lệ pixel của ảnh rơi vào mỗi ô. Histogram màu không giữ vị trí và tính cả màu của nền.
+Không gian HSV biểu diễn sắc màu (H), độ bão hòa (S) và giá trị sáng (V) bằng các thành phần riêng; cách biểu diễn này không bảo đảm bất biến với điều kiện chiếu sáng. Không gian màu được chia thành $8\times4\times4 = 128$ ô; đặc trưng là tỷ lệ pixel của ảnh rơi vào mỗi ô. Histogram màu không giữ vị trí và tính cả màu của nền.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 4/pic/color_demo.png}

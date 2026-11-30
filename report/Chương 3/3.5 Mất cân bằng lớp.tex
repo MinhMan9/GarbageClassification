@@ -1,8 +1,10 @@
 \section{Xử lý mất cân bằng lớp}
 Tỷ lệ giữa lớp nhiều ảnh nhất và ít ảnh nhất là 8.54. Ảnh hưởng của mất cân bằng được xử lý như sau:
+\begin{sloppypar}
 \begin{itemize}
     \item Chia dữ liệu và các fold theo phân tầng để giữ tỷ lệ lớp.
     \item Dùng macro-F1 làm chỉ số đánh giá chính, các lớp có trọng số bằng nhau.
-    \item Trên đặc trưng truyền thống, Logistic Regression và SVM đặt \texttt{class\_weight} là \texttt{balanced}, Random Forest dùng \texttt{balanced\_subsample}; trọng số được tính từ phần huấn luyện và tỷ lệ nghịch với số ảnh của lớp.
+    \item Trên đặc trưng truyền thống, Logistic Regression và SVM đặt \texttt{class\_weight} là \texttt{balanced}, Random Forest dùng \texttt{balanced\_subsample}; với \texttt{balanced}, trọng số lớp $c$ là $N/(Kn_c)$, trong đó $N$ là số ảnh huấn luyện, $K$ là số lớp và $n_c$ là số ảnh thuộc lớp $c$. Với \texttt{balanced\_subsample}, trọng số được tính theo mẫu bootstrap của từng cây.
     \item Các bộ phân loại trên đặc trưng học sâu không dùng trọng số lớp.
 \end{itemize}
+\end{sloppypar}

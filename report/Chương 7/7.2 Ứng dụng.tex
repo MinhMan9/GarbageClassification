@@ -1,5 +1,5 @@
 \section{Ứng dụng}
-Ứng dụng minh họa được xây dựng bằng Streamlit và chạy trên máy cá nhân. Người dùng tải ảnh lên hoặc chụp bằng webcam; ứng dụng trích đặc trưng bằng ViT-B/16, dự đoán bằng Logistic Regression rồi gợi ý nhóm phân loại rác. Cấu hình này được chọn vì Logistic Regression cho ra xác suất để hiển thị độ tin cậy, trong khi LinearSVC không có sẵn. Ảnh được xử lý giống lúc trích đặc trưng huấn luyện, nên vật cần nằm ở giữa khung hình.
+Ứng dụng minh họa được xây dựng bằng Streamlit và chạy trên máy cá nhân. Người dùng tải ảnh lên hoặc chụp bằng webcam; ứng dụng trích đặc trưng bằng ViT-B/16, dự đoán bằng Logistic Regression rồi gợi ý nhóm phân loại rác. Cấu hình này đạt hiệu năng cao và Logistic Regression cung cấp xác suất dự đoán qua \texttt{predict\_proba}, trong khi \texttt{LinearSVC} không có phương thức này. Ứng dụng dùng cùng quy trình đổi kích thước, cắt giữa và chuẩn hóa ảnh như khi trích đặc trưng, đồng thời xử lý hướng ảnh EXIF; vật cần nằm ở giữa khung hình.
 
 \begin{table}[H]\centering\small
 \caption{Quy tắc ánh xạ 12 lớp sang nhóm phân loại trong ứng dụng.}\label{tab:mapping}
@@ -12,7 +12,7 @@ Chất thải nguy hại, cần thu gom riêng & \texttt{battery}\\\bottomrule
 \end{tabularx}
 \end{table}
 
-Ba nhóm đầu theo Điều 75 Luật Bảo vệ môi trường; nhóm cuối được tách riêng cho pin. Giao diện hiển thị nhóm phân loại, tên loại rác, độ tin cậy, ba lớp có xác suất cao nhất và danh sách 12 lớp. Khi độ tin cậy dưới 60\%, ứng dụng báo không chắc chắn thay vì khẳng định nhóm. Kết quả chỉ mang tính gợi ý.
+Ba nhóm đầu tham chiếu khoản 1 Điều 75 Luật Bảo vệ môi trường; nhóm cuối được tách riêng cho pin. Đây là quy tắc ánh xạ minh họa, chưa xét đầy đủ tình trạng vật thể và hướng dẫn kỹ thuật. Giao diện hiển thị nhóm phân loại, tên loại rác, xác suất dự đoán cao nhất (được ghi là độ tin cậy trên giao diện), ba lớp có xác suất cao nhất và danh sách 12 lớp. Khi xác suất dự đoán cao nhất dưới 60\%, ứng dụng báo không chắc chắn thay vì khẳng định nhóm. Ngưỡng này được chọn theo kinh nghiệm và xác suất chưa được kiểm tra hiệu chỉnh; không thể diễn giải trực tiếp là xác suất dự đoán đúng trên ảnh thực tế. Kết quả chỉ mang tính gợi ý.
 
 Hình~\ref{fig:app_home} đến Hình~\ref{fig:app_result} minh họa giao diện của ứng dụng.
 

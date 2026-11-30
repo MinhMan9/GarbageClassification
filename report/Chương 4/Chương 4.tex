@@ -7,8 +7,6 @@
 \chapter{Pipeline học máy truyền thống}
 \label{sec:traditional}
 
-Chương này xây dựng pipeline truyền thống: trích đặc trưng thủ công (notebook 03), rồi huấn luyện, tinh chỉnh và phân tích lỗi các bộ phân loại trên những đặc trưng đó (notebook 05).
-
 \input{Chương 4/4.1 Trích xuất đặc trưng.tex}
 
 \input{Chương 4/4.2 Các bộ phân loại.tex}
@@ -24,6 +22,3 @@ Chương này xây dựng pipeline truyền thống: trích đặc trưng thủ 
 \input{Chương 4/4.7 Thông tin màu.tex}
 
 \input{Chương 4/4.8 PCA trên đặc trưng truyền thống.tex}
-
-\section{Tổng kết chương}
-Ở hướng truyền thống, SIFT-BoVW cho kết quả tốt hơn HOG với cả ba họ bộ phân loại, và SVM RBF là bộ phân loại mạnh nhất. Cấu hình tốt nhất là SIFT-BoVW + PCA 256 + SVM RBF ($C=5$, Macro-F1 $0.5765\pm0.0071$); trên HOG, PCA 128 + SVM RBF ($C=10$, $0.5499\pm0.0107$) vượt xa các mô hình tuyến tính. Hai cấu hình này được đưa sang đánh giá trên final test ở Chương~6. Lỗi tập trung ở các lớp thủy tinh và nhựa, và việc bổ sung màu cải thiện rõ Macro-F1; điều này cho thấy đặc trưng thủ công còn thiếu thông tin, là động lực để thử đặc trưng học sâu ở Chương~5.

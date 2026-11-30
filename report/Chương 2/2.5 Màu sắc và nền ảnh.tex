@@ -6,6 +6,6 @@
 \caption{Thống kê độ sáng và độ nét theo lớp.}\label{fig:brightness}
 \end{figure}
 
-Lớp \texttt{trash} sáng nhất (trung vị khoảng 0.92) do phần lớn là vật thể trên nền trắng, còn \texttt{clothes} tối nhất (trung vị khoảng 0.50). Màu trung bình cũng mang thông tin về lớp: \texttt{biological} và \texttt{cardboard} thiên về đỏ, \texttt{green-glass} có kênh G cao nhất, còn \texttt{plastic}, \texttt{battery} và \texttt{white-glass} gần trung tính. Độ nét (phương sai Laplacian) cao nhất ở \texttt{paper}, thấp nhất ở \texttt{trash}, \texttt{plastic} và \texttt{cardboard}.
+Lớp \texttt{trash} sáng nhất (trung vị khoảng 0.92); nền trắng có thể góp phần làm tăng độ sáng. Trong khi đó, \texttt{clothes} tối nhất (trung vị khoảng 0.50). Màu trung bình cũng mang thông tin về lớp: \texttt{biological} và \texttt{cardboard} thiên về đỏ, \texttt{green-glass} có kênh G cao nhất, còn \texttt{plastic}, \texttt{battery} và \texttt{white-glass} gần trung tính. Độ nét (phương sai Laplacian) cao nhất ở \texttt{paper}, thấp nhất ở \texttt{trash}, \texttt{plastic} và \texttt{cardboard}.
 
-Giá trị trung bình theo ba kênh RGB trên mẫu là $(0.7083, 0.6840, 0.6475)$, độ lệch chuẩn là $(0.2749, 0.2803, 0.3110)$. Ảnh sáng hơn đáng kể so với ImageNet (trung bình $0.485, 0.456, 0.406$).
+Giá trị trung bình theo ba kênh RGB trên mẫu là $(0.7083, 0.6840, 0.6475)$, độ lệch chuẩn là $(0.2749, 0.2803, 0.3110)$. Trung bình cả ba kênh trên mẫu cân bằng theo lớp này đều cao hơn các giá trị dùng để chuẩn hóa ảnh ImageNet $(0.485, 0.456, 0.406)$. Đây là so sánh mô tả, không phải kiểm định thống kê.

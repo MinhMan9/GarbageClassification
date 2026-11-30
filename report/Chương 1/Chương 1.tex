@@ -6,8 +6,6 @@
 % - Thuật ngữ định nghĩa một lần ở mục 3.6-3.7.
 \chapter{Giới thiệu đề tài}
 
-Chương này giới thiệu bối cảnh phân loại rác tại nguồn, phát biểu bài toán phân loại ảnh 12 lớp, nêu mục tiêu của bài tập lớn và tóm tắt quy trình thực hiện.
-
 \input{Chương 1/1.1 Giới thiệu bài toán.tex}
 
 \input{Chương 1/1.2 Mục tiêu.tex}
@@ -34,5 +32,9 @@ Hình~\ref{fig:pipeline} tóm tắt quy trình của đề tài. Sau khi khảo 
 \caption{Quy trình tổng quát của đề tài.}\label{fig:pipeline}
 \end{figure}
 
-\section{Cấu trúc báo cáo}
-Chương~2 mô tả bộ dữ liệu và kết quả phân tích khám phá. Chương~3 trình bày tiền xử lý và quy trình đánh giá dùng chung. Chương~4 và Chương~5 lần lượt xây dựng pipeline đặc trưng thủ công và pipeline đặc trưng học sâu. Chương~6 so sánh hai hướng và báo cáo kết quả trên final test. Chương~7 tổng kết, giới thiệu ứng dụng minh họa, hạn chế và hướng phát triển.
+\section{Các phương pháp liên quan}
+Trong báo cáo môn học CS229 tại Stanford, Yang và Thung~\cite{thung2016trash} so sánh SVM kết hợp SIFT với mạng tích chập trên bài toán phân loại sáu lớp rác thải. SVM đạt kết quả tốt hơn CNN trong thí nghiệm của họ, tuy nhiên CNN chưa được điều chỉnh siêu tham số đầy đủ.
+
+Single và cộng sự~\cite{single2023realwaste} khảo sát khả năng phân loại ảnh rác trong các điều kiện thu thập khác nhau. Nghiên cứu cho thấy sự khác biệt giữa dữ liệu huấn luyện và dữ liệu thực tế có thể làm suy giảm hiệu năng phân loại.
+
+Từ đó, đề tài tập trung so sánh đặc trưng truyền thống và đặc trưng học sâu tiền huấn luyện trên cùng bộ dữ liệu 12 lớp, đồng thời phân tích hiệu năng và giới hạn của các cấu hình được khảo sát.

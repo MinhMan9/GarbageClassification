@@ -11,14 +11,21 @@ Với mỗi lớp $c$, mô hình tính điểm tuyến tính $z_c = w_c^\top x +
 \[
 P(y=c \mid x) = \frac{e^{z_c}}{\sum_j e^{z_j}}.
 \]
-Trọng số được học bằng cách cực tiểu cross-entropy cộng thành phần điều chuẩn L2 $\frac{1}{2C}\lVert W\rVert^2$. $C$ càng nhỏ thì mô hình càng đơn giản và ít overfitting.
+Với $N$ mẫu huấn luyện, hàm mục tiêu có thể viết dưới dạng tổng có trọng số:
+\[
+\min_{W,b}\; -\sum_{i=1}^{N} a_i \log P(y=y_i \mid x_i) + \frac{1}{2C}\lVert W\rVert_F^2,
+\]
+trong đó $a_i$ là trọng số mẫu (bằng 1 nếu không dùng trọng số lớp) và $W$ là ma trận hệ số. $C$ nhỏ tương ứng chính quy hóa L2 mạnh hơn, giúp hạn chế độ lớn của hệ số; nếu quá mạnh, mô hình có thể bị dưới khớp.
 
 \subsection{Support Vector Machine (SVM)}
-SVM tìm siêu phẳng phân tách có lề lớn nhất; tham số $C$ cân bằng giữa lề rộng và số điểm phân loại sai. SVM tuyến tính đặt siêu phẳng trong không gian gốc (\texttt{LinearSVC}, hoặc \texttt{SGDClassifier} với hàm mất mát hinge khi số chiều lớn). SVM kernel RBF dùng
+SVM tối ưu sự đánh đổi giữa độ rộng lề và mức vi phạm lề; tham số $C$ điều chỉnh mức phạt vi phạm lề, kể cả với điểm được phân loại đúng nhưng nằm trong lề. SVM tuyến tính trong đề tài dùng \texttt{LinearSVC} với squared hinge hoặc \texttt{SGDClassifier} với hinge và chính quy hóa L2 (tham số $\alpha$); cả hai sử dụng chiến lược one-vs-rest. SVM với hàm nhân RBF dùng
 \[
 K(x, x') = \exp\left(-\gamma\lVert x-x'\rVert^2\right),
 \]
-cho phép ranh giới quyết định phi tuyến. Với 12 lớp, \texttt{SVC} huấn luyện một bộ phân loại cho mỗi cặp lớp (66 bộ).
+cho phép ranh giới quyết định phi tuyến. Với \texttt{gamma=scale}, $\gamma=1/(d\,\mathrm{Var}(X))$ khi phương sai khác 0, trong đó $d$ là số chiều đầu vào của \texttt{SVC} và $\mathrm{Var}(X)$ là phương sai của ma trận đặc trưng huấn luyện. Với 12 lớp, \texttt{SVC} sử dụng one-vs-one, gồm $\binom{12}{2}=66$ bộ phân loại nhị phân.
 
 \subsection{Random Forest}
-Random Forest gồm nhiều cây quyết định. Mỗi cây học trên một mẫu bootstrap của tập train và tại mỗi nút chỉ xét một tập con ngẫu nhiên các chiều. Dự đoán cuối cùng là kết quả bỏ phiếu của các cây. Cây càng sâu càng khớp tập train và càng dễ overfitting.
+Random Forest gồm nhiều cây quyết định. Mỗi cây học trên một mẫu bootstrap của tập train và tại mỗi nút chỉ xét một tập con ngẫu nhiên các chiều. Trong \texttt{RandomForestClassifier}, xác suất mỗi lớp được lấy trung bình qua các cây và lớp có xác suất trung bình lớn nhất được chọn~\cite{sklearn_forest}. Tăng độ sâu cho phép cây xây dựng phân hoạch phức tạp hơn nhưng có thể làm tăng nguy cơ quá khớp.
+
+\subsection{Giảm chiều bằng PCA}
+PCA là phép chiếu tuyến tính không sử dụng nhãn. Gọi $X\in\mathbb{R}^{n\times d}$ là ma trận đặc trưng huấn luyện sau \texttt{StandardScaler} và định tâm, với $n$ mẫu và $d$ chiều. Các thành phần chính tương ứng với những vector riêng của ma trận hiệp phương sai $S=X^\top X/(n-1)$ theo thứ tự trị riêng giảm dần. Với $V_k$ gồm $k$ vector riêng đầu tiên, biểu diễn giảm chiều là $Z=XV_k$. Tỷ lệ phương sai giữ lại bằng $\sum_{j=1}^{k}\lambda_j/\sum_{j=1}^{d}\lambda_j$, trong đó $\lambda_j$ là trị riêng của $S$. Trong triển khai, PCA sử dụng phân rã SVD; phép biến đổi được học trên phần huấn luyện của mỗi fold rồi áp dụng cho phần xác thực. Phương sai giữ lại không đồng nghĩa với tỷ lệ thông tin về nhãn được bảo toàn.

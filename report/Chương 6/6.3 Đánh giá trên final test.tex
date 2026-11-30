@@ -1,6 +1,6 @@
 \section{Đánh giá trên final test}
 \subsection{Thiết lập đánh giá}
-Mỗi đặc trưng lấy một cấu hình, huấn luyện trên toàn bộ 12\,692 ảnh development và đánh giá trên 3\,174 ảnh final test. Cấu hình không được chỉnh theo kết quả test. EfficientNet-B0 + LR giữ $C=1$, chưa được điều chỉnh siêu tham số như hai cấu hình học sâu còn lại.
+Mỗi đặc trưng được chọn một cấu hình. Các bộ phân loại và bước biến đổi đặc trưng trong pipeline được huấn luyện trên toàn bộ 12\,692 ảnh development, sau đó đánh giá trên 3\,174 ảnh final test; từ điển BoVW vẫn được học từ tập train ban đầu. Cấu hình không được chỉnh theo kết quả test. EfficientNet-B0 + LR giữ $C=1$, chưa được điều chỉnh siêu tham số như hai cấu hình học sâu còn lại.
 
 \begin{table}[H]\centering\small
 \caption{Cấu hình đánh giá trên final test.}\label{tab:final_config}
@@ -14,6 +14,8 @@ E & EfficientNet-B0 & Chuẩn hóa, Logistic Regression ($C=1$)\\\bottomrule
 \end{tabularx}
 \end{table}
 
+Cấu hình A và B sử dụng \texttt{gamma=scale} và trọng số lớp \texttt{balanced}; C, D và E không dùng trọng số lớp.
+
 \subsection{Kết quả tổng hợp}
 \begin{table}[H]\centering\small
 \caption{Kết quả trên final test (3\,174 ảnh).}\label{tab:final}
@@ -25,6 +27,7 @@ E: EfficientNet-B0 & 0.9404 & 0.9422 & 0.9594 & 0.9427 & 0.9420\\
 A: SIFT-BoVW & 0.5765 & 0.6089 & 0.7057 & 0.6226 & 0.6015\\
 B: HOG & 0.5499 & 0.5790 & 0.6903 & 0.5966 & 0.5705\\
 \bottomrule\end{tabular}
+\par\smallskip\footnotesize Macro-F1 CV của C và D là kết quả quy trình lựa chọn siêu tham số qua năm fold ngoài, không phải điểm CV riêng của pipeline cố định đã huấn luyện lại trên toàn bộ dev.
 \end{table}
 
 \begin{figure}[H]\centering
@@ -37,7 +40,7 @@ Nhận xét:
     \item Cấu hình học sâu thấp nhất (EfficientNet-B0, 0.9422) vẫn cao hơn cấu hình truyền thống tốt nhất (SIFT-BoVW, 0.6089) khoảng 33 điểm phần trăm.
     \item Trong nhóm học sâu, ResNet-50 cao nhất; chênh lệch giữa ba mạng tối đa khoảng 1.4 điểm phần trăm và chưa được kiểm định ý nghĩa thống kê.
     \item Trong nhóm truyền thống, SIFT-BoVW cao hơn HOG khoảng 3 điểm phần trăm.
-    \item Macro-F1 test của cả năm cấu hình đều cao hơn kết quả cross-validation và thứ tự giữa các cấu hình không đổi.
+    \item Macro-F1 test của cả năm cấu hình đều cao hơn giá trị CV được báo cáo và thứ tự không đổi. Do khác dữ liệu đánh giá, kích thước tập huấn luyện và quy trình chọn tham số, chênh lệch này không đo riêng tác động của việc huấn luyện lại.
 \end{itemize}
 
 \subsection{Kết quả theo từng lớp}

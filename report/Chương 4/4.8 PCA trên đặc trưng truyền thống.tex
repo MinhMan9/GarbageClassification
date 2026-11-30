@@ -1,7 +1,5 @@
 \section{Đánh giá ảnh hưởng của PCA}
 \label{subsec:tradpca}
-\textbf{Phương pháp.} Phân tích thành phần chính (PCA) tìm các hướng trực giao mà dữ liệu đã chuẩn hóa biến thiên nhiều nhất, rồi chiếu mỗi vector lên $k$ hướng đầu tiên. Với ma trận dữ liệu $X$ đã trừ trung bình, các hướng này là các vector riêng ứng với $k$ trị riêng lớn nhất của ma trận hiệp phương sai $\frac{1}{n}X^\top X$; tỷ lệ phương sai giữ lại bằng tổng $k$ trị riêng đó chia cho tổng mọi trị riêng. Các chiều tương quan mạnh với nhau, như các ô HOG nằm cạnh nhau, được gộp thành ít thành phần hơn. PCA không dùng nhãn nên không bảo đảm giữ lại các hướng phân biệt tốt nhất giữa 12 lớp.
-
 PCA được đặt sau \texttt{StandardScaler} trong \texttt{Pipeline} nên chỉ học từ phần huấn luyện của từng fold. Bảng~\ref{tab:trad-pca-var} cho thấy năng lượng của HOG phân tán trên rất nhiều chiều: 512 thành phần chỉ giữ 71.05\% phương sai và cần 829 thành phần mới đạt 80\%. Với SIFT-BoVW, 210, 306 và 376 thành phần giữ lần lượt 80\%, 90\% và 95\% phương sai.
 
 \begin{table}[H]\centering\small

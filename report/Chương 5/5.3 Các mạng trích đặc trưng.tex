@@ -2,11 +2,11 @@
 Hình minh họa của mỗi mạng gồm ảnh đầu vào, vector đặc trưng và năm lớp ImageNet có điểm cao nhất khi tạm gắn lại lớp phân loại gốc. Năm lớp này chỉ để kiểm tra trọng số và chuẩn hóa, không dùng làm đặc trưng.
 
 \subsection{ResNet-50}
-ResNet-50~\cite{he2016resnet} là mạng tích chập 50 lớp, khoảng 25.6 triệu tham số. Điểm chính là kết nối tắt: mỗi khối học phần chênh lệch $F(x)$ rồi cộng vào đầu vào,
+ResNet-50 là mạng tích chập 50 lớp, khoảng 25.6 triệu tham số trong mô hình gốc~\cite{he2016resnet}. Điểm chính là kết nối tắt: khi kích thước tương thích, mỗi khối học phần dư $F(x)$ rồi cộng vào đầu vào,
 \[
 y = x + F(x),
 \]
-nhờ đó mạng sâu vẫn huấn luyện được. Bản đồ đặc trưng cuối $7\times7\times2048$ qua global average pooling thành vector 2\,048 chiều, các giá trị đều không âm.
+kết nối tắt hỗ trợ tối ưu và truyền gradient. Khi kích thước không tương thích, nhánh tắt sử dụng phép chiếu $W_s x$ thay cho $x$. Bản đồ đặc trưng cuối $7\times7\times2048$ qua global average pooling thành vector 2\,048 chiều, các giá trị đều không âm.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 5/pic/resnet_demo.png}
@@ -14,7 +14,7 @@ nhờ đó mạng sâu vẫn huấn luyện được. Bản đồ đặc trưng 
 \end{figure}
 
 \subsection{EfficientNet-B0}
-EfficientNet~\cite{tan2019efficientnet} co giãn đồng thời độ sâu, độ rộng và độ phân giải theo một tỷ lệ cố định (compound scaling). B0 là bản nhỏ nhất, khoảng 5.3 triệu tham số. Khối cơ bản là MBConv: tích chập depthwise kèm cơ chế squeeze-and-excitation để chọn kênh quan trọng. Bản đồ đặc trưng $7\times7\times1280$ qua global average pooling thành vector 1\,280 chiều.
+EfficientNet sử dụng compound scaling để phối hợp thay đổi độ sâu, độ rộng và độ phân giải~\cite{tan2019efficientnet}. B0 là kiến trúc cơ sở, khoảng 5.3 triệu tham số trong mô hình gốc. Khối cơ bản là MBConv: tích chập depthwise kèm cơ chế squeeze-and-excitation để tái hiệu chỉnh mức đóng góp của các kênh đặc trưng. Bản đồ đặc trưng $7\times7\times1280$ qua global average pooling thành vector 1\,280 chiều.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 5/pic/effnet_demo.png}
@@ -22,7 +22,7 @@ EfficientNet~\cite{tan2019efficientnet} co giãn đồng thời độ sâu, đ�
 \end{figure}
 
 \subsection{Vision Transformer (ViT-B/16)}
-ViT~\cite{dosovitskiy2021vit} không dùng tích chập. Ảnh $224\times224$ được cắt thành 196 mảnh $16\times16$, mỗi mảnh chiếu thành một token 768 chiều kèm thông tin vị trí. Thêm token \texttt{[CLS]}, 197 token đi qua 12 lớp Transformer; cơ chế self-attention cho phép mỗi token quan sát mọi token khác ngay từ lớp đầu. Đặc trưng là token \texttt{[CLS]} sau LayerNorm cuối, 768 chiều. Bản ViT-B/16 sử dụng chỉ được huấn luyện trước trên ImageNet-1k và chỉ nhận ảnh $224\times224$.
+ViT sử dụng các khối Transformer thay cho các khối tích chập xử lý đặc trưng như CNN~\cite{dosovitskiy2021vit}. Ảnh $224\times224$ được chia thành 196 mảnh $16\times16$, mỗi mảnh được chiếu thành một token 768 chiều (torchvision thực hiện phép chiếu bằng tích chập với kernel và stride 16); mã hóa vị trí được cộng vào chuỗi token. Thêm token \texttt{[CLS]}, 197 token đi qua 12 lớp Transformer; cơ chế self-attention cho phép mỗi token quan sát mọi token khác ngay từ lớp đầu. Đặc trưng là token \texttt{[CLS]} sau LayerNorm cuối, 768 chiều. Bản ViT-B/16 sử dụng chỉ được huấn luyện trước trên ImageNet-1k và chỉ nhận ảnh $224\times224$.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{Chương 5/pic/vit_demo.png}

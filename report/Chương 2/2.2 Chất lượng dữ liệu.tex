@@ -8,4 +8,4 @@ Tệp \texttt{labels\_corrections.csv} ghi lại 70 ảnh đã được sửa nh
 \caption{Ma trận sửa nhãn (nhãn cũ sang nhãn mới).}\label{fig:label_fix}
 \end{figure}
 
-Kiểm tra trùng lặp bằng mã băm MD5 phát hiện 4 ảnh thuộc 2 nhóm trùng. Cả hai nhóm đều gồm các ảnh giống hệt nhau nhưng mang nhãn khác nhau. Cách kiểm tra này chỉ phát hiện ảnh giống hệt nhau, chưa phát hiện ảnh gần trùng (đã đổi kích thước hoặc nén lại).
+Kiểm tra trùng lặp bằng mã băm MD5 phát hiện 4 ảnh thuộc 2 nhóm trùng. Cả hai nhóm đều gồm các tệp ảnh có cùng mã MD5 nhưng mang nhãn khác nhau. Kiểm tra MD5 phát hiện các tệp trùng về nội dung nhị phân; phương pháp này chưa phát hiện ảnh gần trùng hoặc ảnh có nội dung thị giác giống nhau nhưng đã được mã hóa lại.
